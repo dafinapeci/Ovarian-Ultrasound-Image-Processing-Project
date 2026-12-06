@@ -1,0 +1,6 @@
+{
+  "train_representatives": 478,
+  "val_representatives": 96,
+  "best_anatomical_val_f1": 0.6056962349526167,
+  "best_nuisance_val_f1": 0.6197726485226485
+}

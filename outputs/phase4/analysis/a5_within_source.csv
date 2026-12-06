@@ -1,0 +1,5 @@
+source,classes,features,chance_f1,cv_macro_f1,cv_sd,val_macro_f1,n_val
+kaggle,Simple Cyst / Complex Cyst,anatomical,0.5,0.6187,0.0415,0.5369,54
+kaggle,Simple Cyst / Complex Cyst,nuisance (confound probe),0.5,0.5282,0.0634,0.5875,54
+borna,Normal / PCOS / Dominant Follicle,anatomical,0.3333,0.7466,0.0625,0.8335,42
+borna,Normal / PCOS / Dominant Follicle,nuisance (confound probe),0.3333,0.6211,0.0764,0.6837,42

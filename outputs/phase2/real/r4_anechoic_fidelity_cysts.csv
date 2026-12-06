@@ -1,0 +1,7 @@
+class,op,interior_mean,interior_to_ring
+Simple Cyst,none,36.504,0.347
+Simple Cyst,CLAHE 2/8x8,47.647,0.328
+Simple Cyst,global HE,94.891,0.464
+Complex Cyst,none,28.362,0.302
+Complex Cyst,CLAHE 2/8x8,43.853,0.307
+Complex Cyst,global HE,85.281,0.431

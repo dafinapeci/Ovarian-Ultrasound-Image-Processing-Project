@@ -1,0 +1,8 @@
+,cnr,cnr,cnr,cnr,depth_nu,depth_nu,depth_nu,depth_nu
+variant,CLAHE 2/8x8,CLAHE 3/8x8,CLAHE 4/8x8,none,CLAHE 2/8x8,CLAHE 3/8x8,CLAHE 4/8x8,none
+class,,,,,,,,
+Complex Cyst,2.742,2.774,2.742,2.493,0.282,0.275,0.268,0.35
+Dominant Follicle,3.107,3.154,3.178,2.734,0.315,0.307,0.3,0.371
+Normal,2.79,2.635,2.554,2.926,0.3,0.271,0.247,0.392
+PCOS,2.839,2.88,2.928,2.397,0.352,0.352,0.348,0.369
+Simple Cyst,2.45,2.439,2.402,2.454,0.301,0.284,0.273,0.391

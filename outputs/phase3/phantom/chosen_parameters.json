@@ -1,0 +1,8 @@
+{
+  "threshold": "multiotsu",
+  "open_r": 3,
+  "close_r": 0,
+  "watershed": "distance",
+  "alpha": 0.1,
+  "smooth": 1.0
+}

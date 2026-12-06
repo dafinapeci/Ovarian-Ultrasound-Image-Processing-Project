@@ -1,0 +1,8 @@
+model,comparison,seeds,seed_delta_mean,seed_delta_sd,seeds_B_better,delta_macro_f1,ci_low,ci_high,p_boot_le0,A_right_B_wrong,A_wrong_B_right,p_mcnemar
+resnet18,B_crop vs A_raw,3,-0.0018,0.0611,2,-0.0223,-0.1058,0.1008,0.696,9,3,0.146
+resnet18,B_he vs A_raw,3,0.0202,0.0917,1,-0.0029,-0.0814,0.1138,0.583,7,3,0.3438
+resnet18,B_lee15 vs A_raw,3,0.0138,0.0131,3,-0.036,-0.1994,0.1193,0.709,8,4,0.3877
+resnet18,B_pre vs A_raw,3,0.0207,0.0689,2,-0.0379,-0.096,0.0104,0.941,5,2,0.4531
+resnet18,B_seg vs A_raw,3,-0.0004,0.0593,1,-0.0253,-0.0779,0.0259,0.8335,6,3,0.5078
+smallcnn,B_pre vs A_raw,3,-0.0707,0.1903,1,-0.0835,-0.1575,-0.0294,0.9995,8,0,0.0078
+smallcnn,B_seg vs A_raw,3,-0.0952,0.07,0,-0.1855,-0.3077,-0.0818,1.0,17,1,0.0001

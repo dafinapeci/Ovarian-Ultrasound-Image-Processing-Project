@@ -1,0 +1,32 @@
+{
+  "model": "resnet18",
+  "variant": "B_he",
+  "seed": 44,
+  "best_epoch": 12,
+  "best_val_macro_f1": 0.9441648438107919,
+  "epochs_run": 18,
+  "minutes": 14.311596736666495,
+  "class_weights": [
+    5.882758617401123,
+    2.0554215908050537,
+    0.5433120727539062,
+    0.5233128666877747,
+    1.689108967781067
+  ],
+  "hyperparameters": {
+    "variants": [
+      "A_raw",
+      "B_pre",
+      "B_seg",
+      "B_crop",
+      "B_he",
+      "B_lee15"
+    ],
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "max_epochs": 20,
+    "patience": 6
+  },
+  "image_size": 224,
+  "torch_threads": 4
+}

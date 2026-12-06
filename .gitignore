@@ -1,0 +1,18 @@
+# environment / IDE
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# datasets: third-party images are not redistributed (download links in README);
+# data/splits/ (file lists + group ids) IS tracked so the split is reproducible
+data/raw/
+
+# large regenerable artefacts
+outputs/cache/
+outputs/checkpoints/
+*.pt
+
+# Office lock files
+~$*

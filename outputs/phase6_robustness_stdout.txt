@@ -1,0 +1,77 @@
+none          clean     done (30 s)
+speckle       moderate  done (33 s)
+speckle       severe    done (35 s)
+blur          moderate  done (31 s)
+blur          severe    done (32 s)
+low_contrast  moderate  done (31 s)
+low_contrast  severe    done (30 s)
+illumination  moderate  done (30 s)
+illumination  severe    done (29 s)
+low_res       moderate  done (30 s)
+low_res       severe    done (30 s)
+sanity check passed: clean condition reproduces the Phase 5 ensembles
+
+Test macro-F1 (seed ensemble) under each degradation:
+ model                 resnet18               smallcnn              
+variant                  A_raw  B_pre  B_seg    A_raw  B_pre  B_seg
+condition    level                                                 
+none         clean       0.823  0.785  0.798    0.779  0.696  0.594
+speckle      moderate    0.770  0.826  0.815    0.775  0.717  0.576
+             severe      0.765  0.815  0.802    0.767  0.694  0.597
+blur         moderate    0.712  0.755  0.770    0.504  0.593  0.416
+             severe      0.520  0.630  0.662    0.384  0.472  0.384
+low_contrast moderate    0.717  0.844  0.770    0.431  0.679  0.696
+             severe      0.459  0.784  0.678    0.333  0.491  0.522
+illumination moderate    0.750  0.799  0.763    0.665  0.638  0.558
+             severe      0.706  0.765  0.612    0.506  0.522  0.525
+low_res      moderate    0.790  0.807  0.771    0.593  0.694  0.520
+             severe      0.687  0.760  0.737    0.496  0.658  0.467
+
+B vs A_raw (delta macro-F1, 95% bootstrap CI, McNemar p):
+   model     comparison    condition    level  delta_macro_f1  ci_low  ci_high  p_mcnemar
+resnet18 B_pre vs A_raw         none    clean          -0.038  -0.096    0.010      0.453
+resnet18 B_pre vs A_raw      speckle moderate           0.056  -0.020    0.164      0.508
+resnet18 B_pre vs A_raw      speckle   severe           0.050  -0.027    0.154      0.508
+resnet18 B_pre vs A_raw         blur moderate           0.043  -0.104    0.192      0.424
+resnet18 B_pre vs A_raw         blur   severe           0.109  -0.010    0.226      0.332
+resnet18 B_pre vs A_raw low_contrast moderate           0.126   0.006    0.250      0.092
+resnet18 B_pre vs A_raw low_contrast   severe           0.325   0.202    0.456      0.000
+resnet18 B_pre vs A_raw illumination moderate           0.050  -0.069    0.170      1.000
+resnet18 B_pre vs A_raw illumination   severe           0.058  -0.060    0.182      1.000
+resnet18 B_pre vs A_raw      low_res moderate           0.017  -0.064    0.125      1.000
+resnet18 B_pre vs A_raw      low_res   severe           0.072  -0.044    0.206      0.473
+resnet18 B_seg vs A_raw         none    clean          -0.025  -0.078    0.026      0.508
+resnet18 B_seg vs A_raw      speckle moderate           0.045  -0.007    0.104      0.289
+resnet18 B_seg vs A_raw      speckle   severe           0.037  -0.015    0.088      0.344
+resnet18 B_seg vs A_raw         blur moderate           0.058  -0.018    0.139      0.383
+resnet18 B_seg vs A_raw         blur   severe           0.142   0.018    0.257      0.200
+resnet18 B_seg vs A_raw low_contrast moderate           0.052  -0.052    0.182      1.000
+resnet18 B_seg vs A_raw low_contrast   severe           0.219   0.120    0.315      0.002
+resnet18 B_seg vs A_raw illumination moderate           0.013  -0.086    0.131      0.424
+resnet18 B_seg vs A_raw illumination   severe          -0.094  -0.171   -0.030      0.013
+resnet18 B_seg vs A_raw      low_res moderate          -0.020  -0.079    0.045      0.344
+resnet18 B_seg vs A_raw      low_res   severe           0.049  -0.024    0.123      0.690
+smallcnn B_pre vs A_raw         none    clean          -0.083  -0.158   -0.029      0.008
+smallcnn B_pre vs A_raw      speckle moderate          -0.058  -0.134   -0.001      0.180
+smallcnn B_pre vs A_raw      speckle   severe          -0.073  -0.157   -0.010      0.092
+smallcnn B_pre vs A_raw         blur moderate           0.090  -0.030    0.196      0.087
+smallcnn B_pre vs A_raw         blur   severe           0.088  -0.028    0.207      0.327
+smallcnn B_pre vs A_raw low_contrast moderate           0.248   0.143    0.344      0.000
+smallcnn B_pre vs A_raw low_contrast   severe           0.159   0.075    0.254      0.006
+smallcnn B_pre vs A_raw illumination moderate          -0.027  -0.181    0.131      0.791
+smallcnn B_pre vs A_raw illumination   severe           0.016  -0.122    0.145      0.238
+smallcnn B_pre vs A_raw      low_res moderate           0.101   0.018    0.178      0.043
+smallcnn B_pre vs A_raw      low_res   severe           0.162   0.102    0.218      0.011
+smallcnn B_seg vs A_raw         none    clean          -0.186  -0.308   -0.082      0.000
+smallcnn B_seg vs A_raw      speckle moderate          -0.199  -0.325   -0.094      0.000
+smallcnn B_seg vs A_raw      speckle   severe          -0.170  -0.319   -0.007      0.002
+smallcnn B_seg vs A_raw         blur moderate          -0.088  -0.209    0.020      0.388
+smallcnn B_seg vs A_raw         blur   severe           0.001  -0.099    0.100      0.607
+smallcnn B_seg vs A_raw low_contrast moderate           0.265   0.151    0.376      0.001
+smallcnn B_seg vs A_raw low_contrast   severe           0.189   0.075    0.301      0.405
+smallcnn B_seg vs A_raw illumination moderate          -0.107  -0.246    0.007      0.134
+smallcnn B_seg vs A_raw illumination   severe           0.019  -0.110    0.140      0.388
+smallcnn B_seg vs A_raw      low_res moderate          -0.073  -0.207    0.046      0.629
+smallcnn B_seg vs A_raw      low_res   severe          -0.029  -0.152    0.074      1.000
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase6\robustness\fig_robustness.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase6\robustness\fig_perturb_examples.png

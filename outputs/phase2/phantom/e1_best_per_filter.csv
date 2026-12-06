@@ -1,0 +1,8 @@
+filter,config,psnr,ssim,epi,q,ms
+none,none,20.0827,0.2499,0.2839,0.071,0.0
+gaussian,gaussian(sigma=0.8),22.4993,0.3573,0.1958,0.07,0.1518
+median,median(k=7),25.6434,0.6008,0.1718,0.1032,1.8526
+bilateral,"bilateral(d=11,sigma_color=80,sigma_space=5.5)",26.7485,0.6854,0.3525,0.241,1.9393
+lee,lee(win=17),28.5169,0.8093,0.4792,0.3877,1.3307
+frost,"frost(win=9,damping=0.5)",26.2814,0.6381,0.4497,0.2869,52.2518
+nlm,nlm(h=20),24.0892,0.6246,0.3109,0.1931,92.7264

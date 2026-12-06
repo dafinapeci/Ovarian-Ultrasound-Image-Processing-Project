@@ -1,0 +1,29 @@
+{
+  "model": "smallcnn",
+  "variant": "B_pre",
+  "seed": 44,
+  "best_epoch": 28,
+  "best_val_macro_f1": 0.8342607824905228,
+  "epochs_run": 35,
+  "minutes": 8.586010263333446,
+  "class_weights": [
+    5.882758617401123,
+    2.0554215908050537,
+    0.5433120727539062,
+    0.5233128666877747,
+    1.689108967781067
+  ],
+  "hyperparameters": {
+    "variants": [
+      "A_raw",
+      "B_pre",
+      "B_seg"
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 35,
+    "patience": 8
+  },
+  "image_size": 224,
+  "torch_threads": 4
+}

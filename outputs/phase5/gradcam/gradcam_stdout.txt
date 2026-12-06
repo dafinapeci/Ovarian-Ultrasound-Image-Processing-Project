@@ -1,0 +1,23 @@
+Grad-CAM done: resnet18 A_raw
+Grad-CAM done: resnet18 B_pre
+Grad-CAM done: resnet18 B_seg
+Grad-CAM done: resnet18 B_crop
+Grad-CAM done: resnet18 B_he
+Grad-CAM done: resnet18 B_lee15
+Grad-CAM done: smallcnn A_raw
+Grad-CAM done: smallcnn B_pre
+Grad-CAM done: smallcnn B_seg
+
+Share of Grad-CAM mass vs share of image area (test representatives):
+                   padding_mass  padding_area  outside_sector_mass  outside_sector_area  structures_mass  structures_area
+model    variant                                                                                                        
+resnet18 A_raw           0.062         0.126                0.350                0.461            0.052             0.03
+         B_crop          0.000         0.000                0.339                0.490            0.000             0.00
+         B_he            0.058         0.126                0.318                0.461            0.056             0.03
+         B_lee15         0.052         0.126                0.310                0.461            0.061             0.03
+         B_pre           0.055         0.126                0.321                0.461            0.057             0.03
+         B_seg           0.055         0.126                0.297                0.461            0.060             0.03
+smallcnn A_raw           0.155         0.126                0.400                0.461            0.030             0.03
+         B_pre           0.144         0.126                0.389                0.461            0.026             0.03
+         B_seg           0.122         0.126                0.376                0.461            0.041             0.03
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase5\gradcam\fig_gradcam_examples.png

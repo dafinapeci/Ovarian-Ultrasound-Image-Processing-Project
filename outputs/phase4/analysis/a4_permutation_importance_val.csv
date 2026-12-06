@@ -1,0 +1,15 @@
+feature,importance,sd
+mean_echo_ratio,0.0977,0.0361
+dark_area_frac,0.0537,0.0236
+cv_rel_diameter,0.0466,0.0181
+n_objects,0.045,0.0147
+largest_internal_cv,0.039,0.0184
+largest_solidity,0.0372,0.0136
+largest_eccentricity,0.0301,0.0162
+largest_area_frac,0.029,0.0163
+largest_rel_diameter,0.0223,0.018
+n_small,0.0205,0.015
+largest_circularity,0.0171,0.0143
+median_rel_diameter,0.0148,0.0194
+largest_echo_ratio,0.0143,0.0211
+mean_circularity,0.0093,0.014

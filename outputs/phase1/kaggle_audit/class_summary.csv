@@ -1,0 +1,6 @@
+class_name,source,images,distinct_md5,width_min,width_median,width_max,height_min,height_median,height_max,n_resolutions,colored_imgs,mean_intensity,std_intensity,file_kb_mean,percent
+Normal,kaggle,1464,488,256,256.0,256,256,256.0,256,1,0,47.91,41.75,38.82,21.29
+PCOS,kaggle,1422,474,225,280.0,343,216,259.0,343,6,108,58.12,48.62,14.2,20.68
+Simple Cyst,kaggle,1326,440,256,256.0,256,256,256.0,256,1,144,29.32,41.54,29.2,19.28
+Complex Cyst,kaggle,1368,456,256,256.0,256,256,256.0,256,1,114,25.99,40.88,28.95,19.9
+Dominant Follicle,kaggle,1296,426,256,256.0,256,256,256.0,256,1,0,29.52,41.95,29.61,18.85

@@ -1,0 +1,95 @@
+E1 - best configuration per filter (strength 1.0, mean of 20 phantoms):
+                                                    config    psnr   ssim    epi      q      ms
+filter                                                                                        
+none                                                 none  20.083  0.250  0.284  0.071   0.000
+gaussian                              gaussian(sigma=0.8)  22.499  0.357  0.196  0.070   0.152
+median                                        median(k=7)  25.643  0.601  0.172  0.103   1.853
+bilateral  bilateral(d=11,sigma_color=80,sigma_space=5.5)  26.749  0.685  0.352  0.241   1.939
+lee                                           lee(win=17)  28.517  0.809  0.479  0.388   1.331
+frost                            frost(win=9,damping=0.5)  26.281  0.638  0.450  0.287  52.252
+nlm                                             nlm(h=20)  24.089  0.625  0.311  0.193  92.726
+
+All configurations (strength 1.0):
+                                                              psnr   ssim    epi      q      ms
+filter    config                                                                              
+lee       lee(win=17)                                      28.517  0.809  0.479  0.388   1.331
+          lee(win=15)                                      28.336  0.797  0.483  0.385   1.361
+          lee(win=21)                                      28.642  0.818  0.465  0.381   1.322
+          lee(win=13)                                      28.044  0.777  0.484  0.376   1.394
+          lee(win=25)                                      28.581  0.816  0.449  0.367   1.304
+          lee(win=11)                                      27.582  0.743  0.479  0.356   1.348
+          lee(win=9)                                       26.888  0.687  0.466  0.320   1.382
+frost     frost(win=9,damping=0.5)                         26.281  0.638  0.450  0.287  52.252
+lee       lee(win=7)                                       25.874  0.601  0.460  0.277   1.380
+frost     frost(win=7,damping=0.5)                         25.551  0.573  0.446  0.256  35.716
+bilateral bilateral(d=11,sigma_color=80,sigma_space=5.5)   26.749  0.685  0.352  0.241   1.939
+frost     frost(win=9,damping=0.25)                        27.137  0.697  0.323  0.225  52.451
+bilateral bilateral(d=11,sigma_color=120,sigma_space=5.5)  27.122  0.701  0.316  0.220   1.940
+frost     frost(win=9,damping=1.0)                         24.096  0.495  0.438  0.217  51.914
+bilateral bilateral(d=11,sigma_color=40,sigma_space=5.5)   24.620  0.583  0.362  0.211   1.960
+lee       lee(win=5)                                       24.363  0.481  0.423  0.204   1.634
+frost     frost(win=7,damping=1.0)                         23.824  0.465  0.429  0.200  33.265
+          frost(win=7,damping=0.25)                        26.209  0.616  0.322  0.199  33.926
+nlm       nlm(h=20)                                        24.089  0.625  0.311  0.193  92.726
+frost     frost(win=5,damping=0.5)                         24.348  0.478  0.402  0.192  17.803
+nlm       nlm(h=35)                                        27.497  0.782  0.231  0.179  92.014
+bilateral bilateral(d=7,sigma_color=80,sigma_space=3.5)    24.649  0.519  0.343  0.178   0.744
+          bilateral(d=7,sigma_color=40,sigma_space=3.5)    23.285  0.468  0.368  0.172   0.751
+frost     frost(win=5,damping=1.0)                         23.236  0.412  0.404  0.166  18.354
+bilateral bilateral(d=11,sigma_color=180,sigma_space=5.5)  27.139  0.701  0.226  0.157   1.957
+nlm       nlm(h=50)                                        28.227  0.823  0.188  0.154  91.628
+bilateral bilateral(d=7,sigma_color=120,sigma_space=3.5)   24.997  0.529  0.283  0.149   0.744
+frost     frost(win=5,damping=0.25)                        24.758  0.503  0.270  0.136  17.865
+nlm       nlm(h=70)                                        28.068  0.830  0.147  0.122  90.840
+lee       lee(win=3)                                       22.146  0.342  0.324  0.111   1.419
+bilateral bilateral(d=7,sigma_color=180,sigma_space=3.5)   25.120  0.531  0.205  0.108   0.799
+median    median(k=7)                                      25.643  0.601  0.172  0.103   1.853
+          median(k=5)                                      24.290  0.481  0.203  0.097   0.209
+          median(k=11)                                     26.675  0.737  0.114  0.084   2.163
+          median(k=9)                                      26.319  0.683  0.120  0.082   1.961
+          median(k=3)                                      22.030  0.340  0.235  0.080   0.036
+frost     frost(win=7,damping=0.1)                         26.347  0.627  0.126  0.079  33.652
+none      none                                             20.083  0.250  0.284  0.071   0.000
+gaussian  gaussian(sigma=0.8)                              22.499  0.357  0.196  0.070   0.152
+          gaussian(sigma=1.5)                              24.994  0.515  0.136  0.070   0.166
+          gaussian(sigma=2.5)                              27.066  0.689  0.095  0.065   0.215
+frost     frost(win=5,damping=0.1)                         24.883  0.511  0.118  0.060  18.354
+          frost(win=9,damping=0.1)                         27.217  0.706  0.082  0.058  52.241
+gaussian  gaussian(sigma=3.5)                              27.807  0.774  0.071  0.055   0.316
+
+E2/E3 use filter: lee(win=17)
+
+E2 - order of operations (CLAHE clip 2, 8x8 tiles):
+                                cnr         stroma_cv         depth_nu         otsu_dice        
+                              mean     std      mean     std     mean     std      mean     std
+window order                                                                                   
+7      raw                  1.6997  0.0518    0.5561  0.0106   0.1821  0.0293    0.4359  0.0697
+       CLAHE only           1.8211  0.0418    0.5124  0.0081   0.0965  0.0222    0.5683  0.0692
+       filter only          3.3046  0.2247    0.3010  0.0143   0.1888  0.0365    0.5889  0.1619
+       filter -> CLAHE      2.8024  0.1638    0.3491  0.0126   0.1238  0.0495    0.5266  0.0936
+       CLAHE -> filter      4.0542  0.2176    0.2381  0.0087   0.1025  0.0360    0.8836  0.0701
+       global HE -> filter  4.9472  0.2940    0.1912  0.0109   0.1147  0.0205    0.9621  0.0199
+17     raw                  1.6997  0.0518    0.5561  0.0106   0.1821  0.0293    0.4359  0.0697
+       CLAHE only           1.8211  0.0418    0.5124  0.0081   0.0965  0.0222    0.5683  0.0692
+       filter only          3.8344  0.3307    0.2101  0.0174   0.1853  0.0294    0.8905  0.1766
+       filter -> CLAHE      3.4029  0.2163    0.2186  0.0177   0.1196  0.0420    0.7911  0.1697
+       CLAHE -> filter      5.2848  0.3231    0.1261  0.0112   0.0954  0.0218    0.9770  0.0093
+       global HE -> filter  5.8846  0.3561    0.1197  0.0131   0.1084  0.0159    0.9852  0.0064
+Order used for the CLAHE sweep: CLAHE -> filter
+
+E3 - CLAHE x window sweep (CLAHE -> filter), top 10 by Otsu Dice:
+                    cnr  stroma_cv  depth_nu  otsu_dice  entropy
+win tiles clip                                                 
+15  4     8.0   6.2632     0.0923    0.0390     0.9830   6.7901
+    16    8.0   5.7189     0.0945    0.0357     0.9823   6.1626
+    4     6.0   6.4426     0.0953    0.0375     0.9819   6.8129
+    16    6.0   6.0581     0.0956    0.0352     0.9818   6.3005
+11  4     8.0   6.2183     0.1199    0.0498     0.9807   7.0117
+15  16    4.0   6.1192     0.1020    0.0447     0.9806   6.4757
+          3.0   5.9570     0.1097    0.0580     0.9801   6.5143
+    4     4.0   6.3835     0.1064    0.0537     0.9801   6.9285
+11  4     6.0   6.3264     0.1236    0.0480     0.9800   7.0214
+15  16    2.0   5.5614     0.1226    0.0759     0.9799   6.5120
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\phantom\fig_phantom_filters.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\phantom\fig_phantom_filter_metrics.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\phantom\fig_phantom_clahe_tradeoff.png

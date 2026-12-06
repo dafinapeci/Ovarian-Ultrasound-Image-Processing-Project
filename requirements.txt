@@ -1,0 +1,17 @@
+# Tested with Python 3.14.7 on Windows 11 (see outputs/tables/environment.json)
+numpy>=2.0
+opencv-python>=4.10
+scikit-image>=0.24
+scipy>=1.13
+pandas>=2.2
+matplotlib>=3.9
+scikit-learn>=1.5
+pyyaml>=6.0
+tqdm>=4.66
+# PyTorch: install the CUDA build separately (GTX 1650 -> CUDA 12.8 wheels):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.9
+torchvision>=0.24
+# report and slide builders (report/build_report.py, report/build_slides.py)
+python-docx>=1.1
+python-pptx>=1.0

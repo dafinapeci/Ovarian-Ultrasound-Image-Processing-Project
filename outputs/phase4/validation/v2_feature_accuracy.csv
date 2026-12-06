@@ -1,0 +1,8 @@
+feature,n,mean_true,mean_pred,bias,abs_error,unit,pearson_r,true_std
+area,489,219.094,221.579,0.85,4.723,%,0.998,208.745
+eq_diameter,489,15.446,15.523,0.334,2.319,%,0.997,6.361
+circularity,489,0.977,0.958,-0.019,0.034,absolute,0.774,0.073
+eccentricity,489,0.336,0.419,0.084,0.109,absolute,0.757,0.209
+aspect,489,0.91,0.878,-0.031,0.043,absolute,0.842,0.127
+solidity,489,0.959,0.951,-0.008,0.014,absolute,0.297,0.016
+echo_ratio,489,0.066,0.071,0.005,0.006,absolute,0.754,0.012

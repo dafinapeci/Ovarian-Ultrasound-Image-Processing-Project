@@ -1,0 +1,7 @@
+features,model,cv_macro_f1,cv_macro_f1_sd,cv_bal_acc,val_macro_f1,val_bal_acc
+anatomical,random forest,0.5143,0.0379,0.5159,0.6057,0.5982
+anatomical,logistic regression,0.4682,0.0405,0.5232,0.451,0.5277
+nuisance (confound probe),random forest,0.6094,0.0456,0.6001,0.6198,0.6336
+nuisance (confound probe),logistic regression,0.6175,0.038,0.6116,0.5951,0.6102
+anatomical + nuisance,random forest,0.6961,0.0467,0.6863,0.7096,0.7088
+anatomical + nuisance,logistic regression,0.6709,0.0387,0.6756,0.7246,0.737

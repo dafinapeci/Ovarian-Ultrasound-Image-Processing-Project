@@ -1,0 +1,95 @@
+S1 - raw threshold masks (before morphology), pixel Dice on tune phantoms:
+ layout              pcos  standard   mean
+threshold                                
+multiotsu          0.934     0.961  0.947
+otsu               0.878     0.932  0.905
+adaptive b101 c20  0.842     0.924  0.883
+adaptive b51 c20   0.883     0.873  0.878
+adaptive b31 c20   0.883     0.736  0.810
+adaptive b101 c10  0.710     0.837  0.774
+adaptive b51 c10   0.730     0.807  0.769
+adaptive b31 c10   0.768     0.749  0.759
+adaptive b101 c5   0.627     0.763  0.695
+adaptive b51 c5    0.616     0.695  0.656
+adaptive b31 c5    0.628     0.652  0.640
+
+S2 - opening x closing radius (object F1 / Dice, mean of both layouts), top 8:
+                 obj_f1   dice
+open_r close_r               
+3      0         0.920  0.985
+2      0         0.912  0.984
+1      0         0.904  0.977
+4      0         0.898  0.966
+       1         0.849  0.962
+3      1         0.848  0.980
+2      1         0.831  0.977
+0      0         0.825  0.955
+
+S3 - watershed (tune phantoms), top 12:
+                           obj_f1            dice          merges          splits          count_err           obj_f1
+layout                      pcos standard   pcos standard   pcos standard   pcos standard      pcos standard    mean
+ws_cfg                                                                                                              
+distance alpha=0.05 s=1.0  0.993    1.000  0.981    0.989   0.20      0.0   0.00     0.00      0.25     0.00  0.9965
+distance h=0.25 s=1.0      0.987    1.000  0.981    0.989   0.40      0.0   0.00     0.00      0.45     0.00  0.9935
+distance alpha=0.1 s=1.0   0.981    1.000  0.981    0.989   0.60      0.0   0.00     0.00      0.65     0.00  0.9905
+distance h=0.5 s=1.0       0.962    1.000  0.981    0.989   1.05      0.0   0.00     0.00      1.20     0.00  0.9810
+distance alpha=0.15 s=1.0  0.955    1.000  0.981    0.989   1.20      0.0   0.00     0.00      1.40     0.00  0.9775
+distance h=0.5 s=0.0       0.986    0.958  0.981    0.989   0.45      0.0   0.00     0.45      0.50     0.55  0.9720
+distance alpha=0.2 s=1.0   0.943    1.000  0.981    0.989   1.60      0.0   0.00     0.00      1.80     0.00  0.9715
+distance h=0.25 s=0.0      0.993    0.919  0.981    0.989   0.20      0.0   0.00     0.80      0.25     1.00  0.9560
+distance h=1.0 s=0.0       0.954    0.958  0.981    0.989   1.35      0.0   0.05     0.45      1.55     0.55  0.9560
+distance h=1.0 s=1.0       0.901    1.000  0.981    0.989   2.55      0.0   0.00     0.00      2.90     0.00  0.9505
+distance alpha=0.3 s=1.0   0.871    1.000  0.981    0.989   3.20      0.0   0.00     0.00      3.60     0.00  0.9355
+gradient h=0.25 s=1.0      0.857    1.000  0.980    0.989   2.60      0.0   0.80     0.00      2.75     0.00  0.9285
+
+S3 - relative rule only:
+                           obj_f1            dice          merges          splits          count_err           obj_f1
+layout                      pcos standard   pcos standard   pcos standard   pcos standard      pcos standard    mean
+ws_cfg                                                                                                              
+distance alpha=0.05 s=1.0  0.993      1.0  0.981    0.989   0.20      0.0    0.0      0.0      0.25      0.0  0.9965
+distance alpha=0.1 s=1.0   0.981      1.0  0.981    0.989   0.60      0.0    0.0      0.0      0.65      0.0  0.9905
+distance alpha=0.15 s=1.0  0.955      1.0  0.981    0.989   1.20      0.0    0.0      0.0      1.40      0.0  0.9775
+distance alpha=0.2 s=1.0   0.943      1.0  0.981    0.989   1.60      0.0    0.0      0.0      1.80      0.0  0.9715
+distance alpha=0.3 s=1.0   0.871      1.0  0.981    0.989   3.20      0.0    0.0      0.0      3.60      0.0  0.9355
+distance alpha=0.4 s=1.0   0.761      1.0  0.981    0.989   4.45      0.0    0.0      0.0      5.55      0.0  0.8805
+distance alpha=0.5 s=1.0   0.634      1.0  0.981    0.989   4.75      0.0    0.0      0.0      7.35      0.0  0.8170
+alpha admissible by the 0.02 tolerance rule: [0.05, 0.1, 0.15]; config alpha = 0.1
+
+S2b - step-by-step ablation (TEST phantoms):
+                    dice          obj_f1          n_pred          merges      
+layout         standard   pcos standard   pcos standard   pcos standard  pcos
+step                                                                         
+threshold only    0.957  0.933    0.314  0.004    30.90  25.90     0.65  1.75
++ opening         0.987  0.982    0.992  0.117     7.15   3.90     0.05  3.30
++ closing         0.987  0.982    0.992  0.117     7.15   3.90     0.05  3.30
++ hole filling    0.987  0.982    0.992  0.113     7.15   3.90     0.05  3.30
++ watershed       0.987  0.982    0.994  0.978     7.20  17.25     0.00  0.75
++ border rule     0.987  0.982    0.994  0.978     7.20  17.25     0.00  0.75
++ area filter     0.987  0.982    0.994  0.978     7.20  17.25     0.00  0.75
+
+S4 - input image, each with its own tuned open_r / alpha (TEST phantoms):
+                     dice          obj_f1        count_err      
+layout          standard   pcos standard   pcos  standard  pcos
+input                                                          
+raw speckle        0.963  0.936    0.959  0.897      0.50  2.65
+CLAHE only         0.983  0.976    0.990  0.981      0.10  0.55
+Lee 15 only        0.987  0.976    1.000  0.981      0.00  0.65
+CLAHE -> Lee 7     0.988  0.982    0.994  0.986      0.05  0.50
+CLAHE -> Lee 15    0.987  0.982    0.994  0.987      0.10  0.45
+per-input tuned parameters: {'raw speckle': {'open_r': np.int64(4), 'alpha': np.float64(0.05)}, 'CLAHE only': {'open_r': np.int64(3), 'alpha': np.float64(0.05)}, 'Lee 15 only': {'open_r': np.int64(3), 'alpha': np.float64(0.05)}, 'CLAHE -> Lee 7': {'open_r': np.int64(3), 'alpha': np.float64(0.05)}, 'CLAHE -> Lee 15': {'open_r': np.int64(3), 'alpha': np.float64(0.05)}}
+
+S5 - auto-Canny boundary F1 vs true walls (tolerance 2 px, TEST phantoms):
+                  b_precision  b_recall   b_f1
+input                                        
+raw speckle            0.275     0.944  0.424
+CLAHE only             0.264     0.952  0.412
+Lee 15 only            0.775     0.779  0.776
+CLAHE -> Lee 7         0.598     0.835  0.695
+CLAHE -> Lee 15        0.923     0.509  0.653
+
+Chosen segmentation parameters: {'threshold': 'multiotsu', 'open_r': 3, 'close_r': 0, 'watershed': 'distance', 'alpha': 0.1, 'smooth': 1.0}
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\phantom\fig_seg_stages_pcos.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\phantom\fig_watershed_sweep.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\phantom\fig_watershed_alpha.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\phantom\fig_input_comparison.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\phantom\fig_edges.png

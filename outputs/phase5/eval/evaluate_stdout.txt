@@ -1,0 +1,33 @@
+27 finished runs
+
+Test set (94 group representatives), mean +- sd over seeds:
+                  test_macro_f1 test_accuracy test_kaggle_macro_f1 test_borna_macro_f1  seeds
+model    variant                                                                            
+resnet18 A_raw    0.776+-0.056  0.848+-0.033         0.901+-0.029        0.705+-0.078      3
+         B_crop   0.774+-0.030  0.809+-0.018         0.829+-0.050        0.747+-0.031      3
+         B_he     0.796+-0.056  0.819+-0.043         0.850+-0.066        0.775+-0.045      3
+         B_lee15  0.790+-0.062  0.840+-0.021         0.869+-0.012        0.756+-0.107      3
+         B_pre    0.797+-0.021  0.833+-0.022         0.854+-0.086        0.780+-0.022      3
+         B_seg    0.776+-0.012  0.812+-0.006         0.824+-0.041        0.750+-0.045      3
+smallcnn A_raw    0.681+-0.094  0.752+-0.108         0.891+-0.092        0.541+-0.103      3
+         B_pre    0.610+-0.108  0.681+-0.103         0.716+-0.201        0.560+-0.057      3
+         B_seg    0.586+-0.030  0.663+-0.037         0.701+-0.037        0.527+-0.038      3
+
+B variants vs A_raw (test macro-F1; ensemble bootstrap CI, McNemar):
+    model       comparison  seeds  seed_delta_mean  seeds_B_better  delta_macro_f1  ci_low  ci_high  p_mcnemar
+resnet18  B_crop vs A_raw      3           -0.002               2          -0.022  -0.106    0.101      0.146
+resnet18    B_he vs A_raw      3            0.020               1          -0.003  -0.081    0.114      0.344
+resnet18 B_lee15 vs A_raw      3            0.014               3          -0.036  -0.199    0.119      0.388
+resnet18   B_pre vs A_raw      3            0.021               2          -0.038  -0.096    0.010      0.453
+resnet18   B_seg vs A_raw      3           -0.000               1          -0.025  -0.078    0.026      0.508
+smallcnn   B_pre vs A_raw      3           -0.071               1          -0.083  -0.158   -0.029      0.008
+smallcnn   B_seg vs A_raw      3           -0.095               0          -0.186  -0.308   -0.082      0.000
+
+Phase 4 baselines on the same test images:
+                              baseline  accuracy  macro_f1  kaggle_macro_f1  borna_macro_f1
+              RF, anatomical features     0.532     0.493            0.527           0.577
+RF, acquisition-only (confound probe)     0.489     0.481            0.488           0.476
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase5\eval\fig_main_results.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase5\eval\fig_within_source.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase5\eval\fig_training_curves.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase5\eval\fig_confusion.png

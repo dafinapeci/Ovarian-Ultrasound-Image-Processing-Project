@@ -1,0 +1,6 @@
+class,files,md5_unique,phash_groups,scan_groups,largest_group_%,cross_class_groups
+Normal,1464,488,244,1,100.0,0
+PCOS,1422,474,236,3,67.1,0
+Simple Cyst,1326,440,219,189,1.4,0
+Complex Cyst,1368,456,227,187,1.8,0
+Dominant Follicle,1296,426,141,141,1.4,0

@@ -1,0 +1,120 @@
+# =============================================================================
+# CENG471 - Ovarian Ultrasound Project: central configuration
+# Every script reads this file, so parameters only need to change in one place.
+# =============================================================================
+
+seed: 42                       # global random seed (python, numpy, torch)
+
+paths:
+  outputs: outputs             # figures / tables / cache (relative to project root)
+  splits: data/splits          # train / val / test CSV files
+
+# Raw image sources. They are read in place, never modified. "~" = user's home folder.
+sources:
+  # Kaggle "Ovarian Ultrasound Image Dataset" (uploader: ucimachinelearning)
+  kaggle: ~/Desktop/Ovarian-Ultrasound-Image-Dataset/Ovarian_US
+  # Borna et al. (2025), Frontiers in Physiology, CC BY 4.0
+  # https://github.com/HananSaadat/ovarian_ultrasound_dataset  (301 images, 1 per patient)
+  borna: data/raw/borna
+
+# Classes used by the project (Option A "hybrid"). The ORDER defines the integer label.
+# Normal / PCOS / Dominant Follicle come from Borna et al. because the Kaggle versions of
+# these classes are augmentations of only 1-3 original scans (see docs/phase1_dataset.md).
+classes:
+  - {name: Normal,            source: borna,  folder: Normal}
+  - {name: PCOS,              source: borna,  folder: PCO}
+  - {name: Simple Cyst,       source: kaggle, folder: simple_cyst}
+  - {name: Complex Cyst,      source: kaggle, folder: complex_cyst}
+  - {name: Dominant Follicle, source: borna,  folder: Dominant_Follicle}
+
+# The full Kaggle dataset, examined only by the audit (scripts/phase1_audit_kaggle.py).
+kaggle_audit_classes:
+  - {name: Normal,            source: kaggle, folder: healthy}
+  - {name: PCOS,              source: kaggle, folder: poly_cyst}
+  - {name: Simple Cyst,       source: kaggle, folder: simple_cyst}
+  - {name: Complex Cyst,      source: kaggle, folder: complex_cyst}
+  - {name: Dominant Follicle, source: kaggle, folder: dominant_follicle}
+
+image_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+
+# ---------------------------------------------------------------------------
+# Duplicate / same-scan detection (leakage prevention), three stages
+# ---------------------------------------------------------------------------
+dedup:
+  # Stage 2 - perceptual hash: catches re-encoded and mirrored copies
+  hash_size: 16          # 16x16 low-frequency DCT block -> 256-bit hash
+  highfreq_factor: 4     # image resized to 64x64 before the DCT
+  dihedral: true         # also compare rotated / mirrored versions
+  phash_max_hamming: 10  # link if <= 10 of 256 bits differ (twins measured at 0-2 bits;
+                         # group count is flat between 4 and 12 bits)
+  # Stage 3 - ORB keypoints + RANSAC similarity transform: catches shifted / zoomed copies
+  # and other frames of the same patient. 20 inliers chosen after visual check: pairs with
+  # 12-19 inliers were mostly different patients sharing identical scanner graphics.
+  orb_min_inliers: 20
+
+split:
+  test_frac: 0.15
+  val_frac: 0.15
+
+# ---------------------------------------------------------------------------
+# Phase 2 preprocessing (frozen; evidence in docs/phase2_preprocessing.md)
+# ---------------------------------------------------------------------------
+preprocess:
+  size: 256                  # letterbox target (square, aspect ratio kept)
+  inpaint_overlays: true     # Telea inpainting of COLOURED annotations
+  order: clahe_first         # phantom E2: CLAHE -> filter beats filter -> CLAHE for every window
+  clahe:
+    clip_limit: 2.0          # smallest clip on the phantom Dice plateau; within 1 % of best real CNR
+    tiles: 8                 # 8x8 grid = 32x32 px regions on a 256 px image
+  filter:
+    name: lee
+    params: {win: 7}         # texture-preserving (CNN input). EPI = 95 % of phantom optimum
+  # stronger smoothing for SEGMENTATION masks (Phase 3): phantom Otsu Dice 0.98 vs 0.88
+  segmentation_filter:
+    name: lee
+    params: {win: 15}
+
+# ---------------------------------------------------------------------------
+# Phase 3 segmentation (tuned on phantoms: scripts/phase3_phantom_study.py)
+# ---------------------------------------------------------------------------
+segmentation:
+  threshold: multiotsu     # 3-class Otsu, darkest class = anechoic (S1: best threshold-only Dice)
+  open_r: 3                # disk radius of the opening (removes speckle minima)
+  close_r: 0               # closing merges touching follicles -> off (S2)
+  min_area: 30             # px; smallest follicle kept
+  fill: true
+  remove_border: true      # per OBJECT after watershed: objects touching the sector border are dropped
+  watershed: distance      # distance-transform watershed (S3)
+  alpha: 0.1               # scale-invariant markers: h-maxima of log(distance), h = -log(1 - alpha)
+  max_border_frac: 0.0     # any contact with the sector border removes the object
+  smooth: 1.0              # Gaussian sigma on the distance map before h-maxima
+
+# ---------------------------------------------------------------------------
+# Phase 5 CNN experiments (Experiment A = raw, B = preprocessed; ablations)
+# ---------------------------------------------------------------------------
+phase5:
+  seeds: [42, 43, 44]          # 3 independent trainings per configuration (mean +- sd)
+  image_size: 224              # cached 256x256 inputs are resized to 224 (ResNet default)
+  batch_size: 32
+  # input variants: everything except the listed differences is identical
+  variants:
+    A_raw:   {kind: raw}                                       # grey + letterbox only
+    B_pre:   {kind: pre}                                       # CLAHE 2/8x8 -> Lee 7x7, sector masked
+    B_seg:   {kind: seg}                                       # B_pre + segmentation mask channel
+    B_crop:  {kind: pre, geometry: center_crop}                # confound control: no padding bars
+    B_he:    {kind: pre, point_op: he}                         # ablation: global HE instead of CLAHE
+    B_lee15: {kind: pre, filter: {name: lee, params: {win: 15}}}   # ablation: stronger smoothing
+  models:
+    resnet18:                  # ImageNet-pretrained torchvision ResNet-18, all layers fine-tuned
+      variants: [A_raw, B_pre, B_seg, B_crop, B_he, B_lee15]
+      lr: 3.0e-4
+      weight_decay: 1.0e-4
+      max_epochs: 20
+      patience: 6              # early stopping on validation macro-F1
+    smallcnn:                  # own 4-block CNN trained from scratch
+      variants: [A_raw, B_pre, B_seg]
+      lr: 1.0e-3
+      weight_decay: 1.0e-4
+      max_epochs: 35
+      patience: 8
+      min_epochs: 15           # no early stop before epoch 15: val macro-F1 is too noisy early

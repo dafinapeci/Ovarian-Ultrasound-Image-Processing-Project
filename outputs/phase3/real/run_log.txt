@@ -1,0 +1,19 @@
+Median per image, by class (processed vs raw input):
+                   n_objects      area_frac        largest_area        median_area        
+input             processed  raw processed    raw    processed    raw   processed     raw
+class                                                                                    
+Normal                  6.0  5.0     0.029  0.030        426.0  310.0      139.75   73.50
+PCOS                    5.5  9.0     0.070  0.092        428.0  562.5      153.50  123.00
+Simple Cyst             5.0  7.0     0.060  0.071       1020.5  701.0      171.75  114.25
+Complex Cyst            3.0  4.5     0.047  0.048        565.0  558.5      282.50   93.00
+Dominant Follicle       4.0  6.0     0.086  0.092       1030.5  920.5      254.25  124.25
+
+Images with NO object found (processed):
+ class
+Normal               0
+PCOS                 0
+Simple Cyst          1
+Complex Cyst         1
+Dominant Follicle    0
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\real\fig_real_segmentation.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase3\real\fig_real_raw_vs_processed.png

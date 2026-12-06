@@ -1,0 +1,99 @@
+Train representatives: 478  (all train images: 853), validation representatives: 96
+
+A1 - median [IQR] per class (train representatives):
+ class_name                             Normal                    PCOS             Simple Cyst            Complex Cyst       Dominant Follicle
+n_objects                          6 [4-11.5]                 5 [3-8]                 6 [3-9]                 4 [2-7]                 3 [2-5]
+n_small                             5 [2.5-9]                 3 [2-5]               4 [2-6.5]               2.5 [1-5]                 1 [1-2]
+dark_area_frac         0.0289 [0.0183-0.0599]      0.0692 [0.041-0.1]    0.0636 [0.031-0.122]  0.0503 [0.0245-0.0907]  0.0729 [0.0396-0.0994]
+largest_area_frac     0.0119 [0.00695-0.0243]  0.0276 [0.0155-0.0398]  0.0307 [0.0132-0.0646]  0.0236 [0.0137-0.0503]  0.0539 [0.0259-0.0707]
+largest_rel_diameter     0.109 [0.0834-0.156]     0.166 [0.125-0.199]     0.175 [0.115-0.254]     0.154 [0.117-0.224]     0.232 [0.161-0.266]
+largest_circularity       0.747 [0.664-0.838]     0.727 [0.656-0.819]     0.659 [0.568-0.724]     0.738 [0.644-0.817]       0.798 [0.695-0.9]
+largest_solidity          0.912 [0.884-0.934]     0.909 [0.891-0.931]     0.894 [0.854-0.917]     0.917 [0.886-0.939]     0.931 [0.906-0.951]
+largest_eccentricity      0.805 [0.738-0.894]     0.782 [0.726-0.858]     0.735 [0.621-0.834]      0.72 [0.629-0.819]     0.712 [0.599-0.836]
+largest_echo_ratio        0.419 [0.245-0.622]    0.108 [0.0753-0.159]    0.215 [0.0889-0.387]     0.13 [0.0604-0.307]   0.0671 [0.0396-0.119]
+largest_internal_cv        0.34 [0.182-0.652]        1.38 [1.03-1.64]        0.76 [0.42-1.45]      0.929 [0.491-1.84]        1.82 [1.37-2.43]
+median_rel_diameter    0.0582 [0.0469-0.0727]   0.0861 [0.0741-0.104]   0.0698 [0.0576-0.101]   0.0841 [0.0619-0.117]   0.0967 [0.0691-0.141]
+cv_rel_diameter           0.423 [0.243-0.535]     0.376 [0.288-0.472]      0.446 [0.296-0.63]     0.412 [0.129-0.577]      0.507 [0.347-0.64]
+mean_circularity          0.792 [0.704-0.855]     0.775 [0.717-0.837]     0.715 [0.648-0.775]     0.754 [0.691-0.818]     0.794 [0.729-0.876]
+mean_echo_ratio           0.535 [0.364-0.618]    0.115 [0.0902-0.164]     0.309 [0.223-0.419]     0.255 [0.148-0.394]    0.119 [0.0812-0.206]
+pad_frac                  0.258 [0.166-0.293]     0.297 [0.293-0.297]                 0 [0-0]                 0 [0-0]     0.297 [0.293-0.297]
+sector_frac               0.702 [0.466-0.803]     0.278 [0.225-0.382]      0.54 [0.392-0.632]      0.465 [0.37-0.584]       0.276 [0.22-0.34]
+sector_mean                   99.7 [65.2-115]        49.2 [44.4-55.8]        52.3 [43.8-65.6]        51.1 [43.4-63.7]          51.2 [46.7-57]
+sector_std                     58.9 [48.2-64]        43.1 [41.8-45.4]        44.9 [37.7-51.3]        45.8 [38.8-51.2]        44.9 [41.6-47.5]
+aspect_hw                     1.1 [0.74-1.41]        1.42 [1.41-1.42]                 1 [1-1]                 1 [1-1]        1.42 [1.41-1.42]
+
+A2 - Kruskal-Wallis across the 5 classes:
+              feature     family        H      p  epsilon2   n  p_holm
+            pad_frac   nuisance 436.8728 0.0000    0.9152 478  0.0000
+           aspect_hw   nuisance 383.8616 0.0000    0.8031 478  0.0000
+         sector_frac   nuisance 181.8031 0.0000    0.3759 478  0.0000
+     mean_echo_ratio anatomical 143.8698 0.0000    0.3061 462  0.0000
+ largest_internal_cv anatomical  99.1600 0.0000    0.2082 462  0.0000
+  largest_echo_ratio anatomical  82.3808 0.0000    0.1715 462  0.0000
+    largest_solidity anatomical  56.3609 0.0000    0.1146 462  0.0000
+ largest_circularity anatomical  50.5338 0.0000    0.1018 462  0.0000
+             n_small anatomical  49.2645 0.0000    0.0957 478  0.0000
+           n_objects anatomical  45.8733 0.0000    0.0885 478  0.0000
+         sector_mean   nuisance  39.3319 0.0000    0.0747 478  0.0000
+    mean_circularity anatomical  37.7410 0.0000    0.0738 462  0.0000
+ median_rel_diameter anatomical  38.1092 0.0000    0.0721 478  0.0000
+   largest_area_frac anatomical  34.5560 0.0000    0.0646 478  0.0000
+largest_rel_diameter anatomical  34.5560 0.0000    0.0646 478  0.0000
+          sector_std   nuisance  30.7096 0.0000    0.0565 478  0.0000
+largest_eccentricity anatomical  20.1083 0.0005    0.0352 462  0.0014
+     cv_rel_diameter anatomical  17.8753 0.0013    0.0293 478  0.0026
+      dark_area_frac anatomical  16.0806 0.0029    0.0255 478  0.0029
+
+A3 - top 3 features per clinically relevant pair (Mann-Whitney, Holm-corrected):
+  Dominant Follicle vs Simple Cyst:
+     mean_echo_ratio          median 0.119 vs 0.309  r_rb=+0.65  p_holm=3.1e-15
+     largest_internal_cv      median 1.82 vs 0.76  r_rb=-0.58  p_holm=3.6e-12
+     largest_solidity         median 0.931 vs 0.894  r_rb=-0.55  p_holm=6.6e-11
+  PCOS vs Dominant Follicle:
+     n_objects                median 5 vs 3  r_rb=-0.46  p_holm=4e-06
+     largest_area_frac        median 0.0276 vs 0.0539  r_rb=+0.43  p_holm=3.6e-05
+     largest_rel_diameter     median 0.166 vs 0.232  r_rb=+0.43  p_holm=3.6e-05
+  PCOS vs Normal:
+     mean_echo_ratio          median 0.115 vs 0.535  r_rb=+0.88  p_holm=5.6e-10
+     largest_internal_cv      median 1.38 vs 0.34  r_rb=-0.79  p_holm=4.4e-08
+     largest_echo_ratio       median 0.108 vs 0.419  r_rb=+0.74  p_holm=3.9e-07
+  Simple Cyst vs Complex Cyst:
+     largest_solidity         median 0.894 vs 0.917  r_rb=+0.32  p_holm=0.00046
+     largest_circularity      median 0.659 vs 0.738  r_rb=+0.31  p_holm=0.0005
+     n_objects                median 6 vs 4  r_rb=-0.23  p_holm=0.035
+
+A4 - feature-based classifiers (chance macro-F1 ~ 0.20):
+                  features               model  cv_macro_f1  cv_macro_f1_sd  cv_bal_acc  val_macro_f1  val_bal_acc
+               anatomical       random forest        0.514           0.038       0.516         0.606        0.598
+               anatomical logistic regression        0.468           0.040       0.523         0.451        0.528
+nuisance (confound probe)       random forest        0.609           0.046       0.600         0.620        0.634
+nuisance (confound probe) logistic regression        0.618           0.038       0.612         0.595        0.610
+    anatomical + nuisance       random forest        0.696           0.047       0.686         0.710        0.709
+    anatomical + nuisance logistic regression        0.671           0.039       0.676         0.725        0.737
+
+A5 - within-source random forest (macro-F1):
+ source                           classes                  features  chance_f1  cv_macro_f1  cv_sd  val_macro_f1  n_val
+kaggle        Simple Cyst / Complex Cyst                anatomical      0.500        0.619  0.041         0.537     54
+kaggle        Simple Cyst / Complex Cyst nuisance (confound probe)      0.500        0.528  0.063         0.587     54
+ borna Normal / PCOS / Dominant Follicle                anatomical      0.333        0.747  0.063         0.833     42
+ borna Normal / PCOS / Dominant Follicle nuisance (confound probe)      0.333        0.621  0.076         0.684     42
+
+A4 - permutation importance (anatomical RF, validation, drop in macro-F1):
+              feature  importance    sd
+     mean_echo_ratio       0.098 0.036
+      dark_area_frac       0.054 0.024
+     cv_rel_diameter       0.047 0.018
+           n_objects       0.045 0.015
+ largest_internal_cv       0.039 0.018
+    largest_solidity       0.037 0.014
+largest_eccentricity       0.030 0.016
+   largest_area_frac       0.029 0.016
+largest_rel_diameter       0.022 0.018
+             n_small       0.021 0.015
+ largest_circularity       0.017 0.014
+ median_rel_diameter       0.015 0.019
+  largest_echo_ratio       0.014 0.021
+    mean_circularity       0.009 0.014
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase4\analysis\fig_feature_boxplots.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase4\analysis\fig_classifiers.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase4\analysis\fig_confusion_anatomical_rf.png

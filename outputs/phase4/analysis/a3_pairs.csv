@@ -1,0 +1,57 @@
+pair,feature,median_a,median_b,r_rb,p,n_a,n_b,p_holm,abs_r
+Dominant Follicle vs Simple Cyst,mean_echo_ratio,0.1189,0.3087,0.6524,0.0,97,128,0.0,0.6524
+Dominant Follicle vs Simple Cyst,largest_internal_cv,1.8245,0.7604,-0.5839,0.0,97,128,0.0,0.5839
+Dominant Follicle vs Simple Cyst,largest_solidity,0.931,0.894,-0.5533,0.0,97,128,0.0,0.5533
+Dominant Follicle vs Simple Cyst,largest_echo_ratio,0.0671,0.2155,0.5459,0.0,97,128,0.0,0.5459
+Dominant Follicle vs Simple Cyst,largest_circularity,0.7981,0.6586,-0.5147,0.0,97,128,0.0,0.5147
+Dominant Follicle vs Simple Cyst,n_objects,3.0,6.0,0.4329,0.0,101,135,0.0,0.4329
+Dominant Follicle vs Simple Cyst,n_small,1.0,4.0,0.4299,0.0,101,135,0.0,0.4299
+Dominant Follicle vs Simple Cyst,mean_circularity,0.7937,0.715,-0.4087,0.0,97,128,0.0,0.4087
+Dominant Follicle vs Simple Cyst,median_rel_diameter,0.0967,0.0698,-0.3225,0.0,101,135,0.0008,0.3225
+Dominant Follicle vs Simple Cyst,largest_area_frac,0.0539,0.0307,-0.182,0.0169,101,135,0.371,0.182
+Dominant Follicle vs Simple Cyst,largest_rel_diameter,0.2321,0.1751,-0.182,0.0169,101,135,0.371,0.182
+Dominant Follicle vs Simple Cyst,largest_eccentricity,0.7119,0.7349,0.0585,0.4535,97,128,1.0,0.0585
+Dominant Follicle vs Simple Cyst,cv_rel_diameter,0.5073,0.4462,-0.0432,0.5707,101,135,1.0,0.0432
+Dominant Follicle vs Simple Cyst,dark_area_frac,0.0729,0.0636,0.0268,0.7258,101,135,1.0,0.0268
+PCOS vs Dominant Follicle,n_objects,5.0,3.0,-0.4589,0.0,81,101,0.0,0.4589
+PCOS vs Dominant Follicle,largest_area_frac,0.0276,0.0539,0.4257,0.0,81,101,0.0,0.4257
+PCOS vs Dominant Follicle,largest_rel_diameter,0.1663,0.2321,0.4257,0.0,81,101,0.0,0.4257
+PCOS vs Dominant Follicle,n_small,3.0,1.0,-0.4243,0.0,81,101,0.0,0.4243
+PCOS vs Dominant Follicle,largest_internal_cv,1.385,1.8245,0.4027,0.0,81,97,0.0002,0.4027
+PCOS vs Dominant Follicle,largest_solidity,0.9094,0.931,0.3463,0.0001,81,97,0.0026,0.3463
+PCOS vs Dominant Follicle,largest_echo_ratio,0.1084,0.0671,-0.3422,0.0001,81,97,0.003,0.3422
+PCOS vs Dominant Follicle,cv_rel_diameter,0.3765,0.5073,0.3156,0.0003,81,101,0.0087,0.3156
+PCOS vs Dominant Follicle,largest_eccentricity,0.7821,0.7119,-0.2731,0.0017,81,97,0.0554,0.2731
+PCOS vs Dominant Follicle,largest_circularity,0.7273,0.7981,0.237,0.0066,81,97,0.1707,0.237
+PCOS vs Dominant Follicle,median_rel_diameter,0.0861,0.0967,0.114,0.1871,81,101,1.0,0.114
+PCOS vs Dominant Follicle,mean_circularity,0.7747,0.7937,0.097,0.2664,81,97,1.0,0.097
+PCOS vs Dominant Follicle,dark_area_frac,0.0692,0.0729,0.0434,0.6163,81,101,1.0,0.0434
+PCOS vs Dominant Follicle,mean_echo_ratio,0.1153,0.1189,0.0266,0.7613,81,97,1.0,0.0266
+PCOS vs Normal,mean_echo_ratio,0.1153,0.5347,0.8765,0.0,81,27,0.0,0.8765
+PCOS vs Normal,largest_internal_cv,1.385,0.3402,-0.7906,0.0,81,27,0.0,0.7906
+PCOS vs Normal,largest_echo_ratio,0.1084,0.4192,0.7439,0.0,81,27,0.0,0.7439
+PCOS vs Normal,median_rel_diameter,0.0861,0.0582,-0.6159,0.0,81,27,0.0001,0.6159
+PCOS vs Normal,largest_area_frac,0.0276,0.0119,-0.3891,0.0026,81,27,0.077,0.3891
+PCOS vs Normal,largest_rel_diameter,0.1663,0.1091,-0.3891,0.0026,81,27,0.077,0.3891
+PCOS vs Normal,dark_area_frac,0.0692,0.0289,-0.3845,0.0029,81,27,0.0779,0.3845
+PCOS vs Normal,n_small,3.0,5.0,0.2954,0.021,81,27,0.3783,0.2954
+PCOS vs Normal,largest_eccentricity,0.7821,0.8051,0.1344,0.2986,81,27,1.0,0.1344
+PCOS vs Normal,n_objects,5.0,6.0,0.0892,0.4893,81,27,1.0,0.0892
+PCOS vs Normal,cv_rel_diameter,0.3765,0.4226,0.054,0.6781,81,27,1.0,0.054
+PCOS vs Normal,largest_circularity,0.7273,0.7469,0.0503,0.699,81,27,1.0,0.0503
+PCOS vs Normal,mean_circularity,0.7747,0.7917,0.0462,0.7228,81,27,1.0,0.0462
+PCOS vs Normal,largest_solidity,0.9094,0.9124,0.0123,0.9265,81,27,1.0,0.0123
+Simple Cyst vs Complex Cyst,largest_solidity,0.894,0.9169,0.3161,0.0,128,129,0.0005,0.3161
+Simple Cyst vs Complex Cyst,largest_circularity,0.6586,0.7385,0.3147,0.0,128,129,0.0005,0.3147
+Simple Cyst vs Complex Cyst,n_objects,6.0,4.0,-0.23,0.0011,135,134,0.0351,0.23
+Simple Cyst vs Complex Cyst,mean_circularity,0.715,0.754,0.2173,0.0026,128,129,0.077,0.2173
+Simple Cyst vs Complex Cyst,n_small,4.0,2.5,-0.2172,0.0019,135,134,0.0602,0.2172
+Simple Cyst vs Complex Cyst,mean_echo_ratio,0.3087,0.2554,-0.1886,0.009,128,129,0.2248,0.1886
+Simple Cyst vs Complex Cyst,largest_echo_ratio,0.2155,0.1297,-0.1806,0.0124,128,129,0.2967,0.1806
+Simple Cyst vs Complex Cyst,median_rel_diameter,0.0698,0.0841,0.1747,0.0133,135,134,0.305,0.1747
+Simple Cyst vs Complex Cyst,dark_area_frac,0.0636,0.0503,-0.1664,0.0183,135,134,0.371,0.1664
+Simple Cyst vs Complex Cyst,cv_rel_diameter,0.4462,0.4124,-0.1657,0.0186,135,134,0.371,0.1657
+Simple Cyst vs Complex Cyst,largest_internal_cv,0.7604,0.9289,0.1417,0.0497,128,129,0.8443,0.1417
+Simple Cyst vs Complex Cyst,largest_area_frac,0.0307,0.0236,-0.0745,0.2915,135,134,1.0,0.0745
+Simple Cyst vs Complex Cyst,largest_rel_diameter,0.1751,0.1536,-0.0745,0.2915,135,134,1.0,0.0745
+Simple Cyst vs Complex Cyst,largest_eccentricity,0.7349,0.72,-0.0394,0.586,128,129,1.0,0.0394

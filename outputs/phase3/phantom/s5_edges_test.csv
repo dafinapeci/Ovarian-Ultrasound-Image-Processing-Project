@@ -1,0 +1,6 @@
+input,b_precision,b_recall,b_f1
+raw speckle,0.275,0.944,0.424
+CLAHE only,0.264,0.952,0.412
+Lee 15 only,0.775,0.779,0.776
+CLAHE -> Lee 7,0.598,0.835,0.695
+CLAHE -> Lee 15,0.923,0.509,0.653

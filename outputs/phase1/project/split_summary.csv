@@ -1,0 +1,9 @@
+,images,images,images,groups,groups,groups,images
+split,train,val,test,train,val,test,total
+class_name,,,,,,,
+Normal,29,6,6,27,6,5,41
+PCOS,83,16,17,81,16,16,116
+Simple Cyst,314,64,62,135,27,27,440
+Complex Cyst,326,66,64,134,27,26,456
+Dominant Follicle,101,20,21,101,20,20,142
+Total,853,172,170,478,96,94,1195

@@ -1,0 +1,46 @@
+model,variant,class,precision,recall,f1,support
+resnet18,A_raw,Normal,1.0,0.4,0.5714,5.0
+resnet18,A_raw,PCOS,0.7,0.875,0.7778,16.0
+resnet18,A_raw,Simple Cyst,1.0,0.8519,0.92,27.0
+resnet18,A_raw,Complex Cyst,0.8966,1.0,0.9455,26.0
+resnet18,A_raw,Dominant Follicle,0.9,0.9,0.9,20.0
+resnet18,B_crop,Normal,1.0,0.6,0.75,5.0
+resnet18,B_crop,PCOS,0.6842,0.8125,0.7429,16.0
+resnet18,B_crop,Simple Cyst,0.9524,0.7407,0.8333,27.0
+resnet18,B_crop,Complex Cyst,0.8065,0.9615,0.8772,26.0
+resnet18,B_crop,Dominant Follicle,0.8,0.8,0.8,20.0
+resnet18,B_he,Normal,1.0,0.6,0.75,5.0
+resnet18,B_he,PCOS,0.7,0.875,0.7778,16.0
+resnet18,B_he,Simple Cyst,0.9167,0.8148,0.8627,27.0
+resnet18,B_he,Complex Cyst,0.8571,0.9231,0.8889,26.0
+resnet18,B_he,Dominant Follicle,0.8421,0.8,0.8205,20.0
+resnet18,B_lee15,Normal,1.0,0.4,0.5714,5.0
+resnet18,B_lee15,PCOS,0.7222,0.8125,0.7647,16.0
+resnet18,B_lee15,Simple Cyst,0.9545,0.7778,0.8571,27.0
+resnet18,B_lee15,Complex Cyst,0.8387,1.0,0.9123,26.0
+resnet18,B_lee15,Dominant Follicle,0.8095,0.85,0.8293,20.0
+resnet18,B_pre,Normal,0.6667,0.4,0.5,5.0
+resnet18,B_pre,PCOS,0.6667,0.875,0.7568,16.0
+resnet18,B_pre,Simple Cyst,1.0,0.8148,0.898,27.0
+resnet18,B_pre,Complex Cyst,0.8667,1.0,0.9286,26.0
+resnet18,B_pre,Dominant Follicle,0.8889,0.8,0.8421,20.0
+resnet18,B_seg,Normal,1.0,0.4,0.5714,5.0
+resnet18,B_seg,PCOS,0.7,0.875,0.7778,16.0
+resnet18,B_seg,Simple Cyst,0.9565,0.8148,0.88,27.0
+resnet18,B_seg,Complex Cyst,0.8621,0.9615,0.9091,26.0
+resnet18,B_seg,Dominant Follicle,0.85,0.85,0.85,20.0
+smallcnn,A_raw,Normal,1.0,0.4,0.5714,5.0
+smallcnn,A_raw,PCOS,0.6429,0.5625,0.6,16.0
+smallcnn,A_raw,Simple Cyst,1.0,0.9259,0.9615,27.0
+smallcnn,A_raw,Complex Cyst,0.9286,1.0,0.963,26.0
+smallcnn,A_raw,Dominant Follicle,0.72,0.9,0.8,20.0
+smallcnn,B_pre,Normal,0.6667,0.4,0.5,5.0
+smallcnn,B_pre,PCOS,0.6364,0.4375,0.5185,16.0
+smallcnn,B_pre,Simple Cyst,0.9167,0.8148,0.8627,27.0
+smallcnn,B_pre,Complex Cyst,0.8571,0.9231,0.8889,26.0
+smallcnn,B_pre,Dominant Follicle,0.6071,0.85,0.7083,20.0
+smallcnn,B_seg,Normal,0.5,0.2,0.2857,5.0
+smallcnn,B_seg,PCOS,0.5833,0.4375,0.5,16.0
+smallcnn,B_seg,Simple Cyst,0.6486,0.8889,0.75,27.0
+smallcnn,B_seg,Complex Cyst,0.875,0.5385,0.6667,26.0
+smallcnn,B_seg,Dominant Follicle,0.6667,0.9,0.766,20.0

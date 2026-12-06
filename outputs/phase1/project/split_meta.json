@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "phash_max_hamming": 10,
+  "orb_min_inliers": 20,
+  "files": 2995,
+  "md5_unique": 1195,
+  "cross_class_groups_dropped": 0,
+  "final_images": 1195,
+  "groups": 668,
+  "min_phash_bits_val_to_train": 52,
+  "min_phash_bits_test_to_train": 64,
+  "max_orb_inliers_val_to_train": 18,
+  "max_orb_inliers_test_to_train": 19,
+  "orb_link_threshold": 20
+}

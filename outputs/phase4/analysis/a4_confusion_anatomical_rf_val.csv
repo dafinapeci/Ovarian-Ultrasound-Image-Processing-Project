@@ -1,0 +1,6 @@
+,Normal,PCOS,Simple Cyst,Complex Cyst,Dominant Follicle
+Normal,4,0,2,0,0
+PCOS,0,11,2,2,1
+Simple Cyst,1,3,13,6,4
+Complex Cyst,0,1,9,15,2
+Dominant Follicle,0,3,2,3,12

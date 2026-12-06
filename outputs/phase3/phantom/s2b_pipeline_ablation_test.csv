@@ -1,0 +1,10 @@
+,dice,dice,obj_f1,obj_f1,n_pred,n_pred,merges,merges
+layout,standard,pcos,standard,pcos,standard,pcos,standard,pcos
+step,,,,,,,,
+threshold only,0.957,0.933,0.314,0.004,30.9,25.9,0.65,1.75
++ opening,0.987,0.982,0.992,0.117,7.15,3.9,0.05,3.3
++ closing,0.987,0.982,0.992,0.117,7.15,3.9,0.05,3.3
++ hole filling,0.987,0.982,0.992,0.113,7.15,3.9,0.05,3.3
++ watershed,0.987,0.982,0.994,0.978,7.2,17.25,0.0,0.75
++ border rule,0.987,0.982,0.994,0.978,7.2,17.25,0.0,0.75
++ area filter,0.987,0.982,0.994,0.978,7.2,17.25,0.0,0.75

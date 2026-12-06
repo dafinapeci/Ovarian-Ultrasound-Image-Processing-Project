@@ -1,0 +1,62 @@
+Sample: 100 training images ({'Complex Cyst': 20, 'Dominant Follicle': 20, 'Normal': 20, 'PCOS': 20, 'Simple Cyst': 20})
+
+R1 - filters on real standardised images:
+              ssi           mpi             ms       
+            mean    std   mean    std    mean    std
+filter                                              
+bilateral  0.892  0.042  0.977  0.013   1.933  0.101
+frost      0.943  0.025  0.987  0.010  48.513  3.114
+gaussian   0.932  0.034  0.998  0.001   0.144  0.014
+lee        0.946  0.022  0.987  0.009   1.187  0.115
+median     0.958  0.028  0.932  0.042   1.579  0.183
+nlm        0.974  0.017  0.974  0.015  90.965  1.497
+
+R2 - point operation + Lee(7); CNR on 41 images with usable dark regions:
+              depth_nu     cnr     ssi      mean  entropy
+variant                                                 
+none           0.3746  2.6752  0.9459   61.4724   6.9794
+stretch        0.3896  2.7149  0.9733   76.3998   7.3443
+global HE      0.3136  3.0439  0.7247  124.7411   7.7309
+CLAHE 1/4x4    0.3448  2.8252  0.8635   77.2982   7.3230
+CLAHE 2/4x4    0.3279  2.8289  0.8230   87.2196   7.4938
+CLAHE 3/4x4    0.3149  2.8009  0.7918   92.7450   7.5527
+CLAHE 4/4x4    0.3048  2.7924  0.7679   95.9353   7.5741
+CLAHE 6/4x4    0.2909  2.7776  0.7358   99.6807   7.5905
+CLAHE 1/8x8    0.3272  2.8064  0.8442   76.9705   7.2923
+CLAHE 2/8x8    0.3101  2.7910  0.8006   87.2542   7.4665
+CLAHE 3/8x8    0.2979  2.7520  0.7682   94.1590   7.5465
+CLAHE 4/8x8    0.2872  2.7205  0.7427   98.4914   7.5847
+CLAHE 6/8x8    0.2715  2.6828  0.7052  103.7674   7.6146
+
+R2 by class:
+                           cnr                                   depth_nu                               
+variant           CLAHE 2/8x8 CLAHE 3/8x8 CLAHE 4/8x8   none CLAHE 2/8x8 CLAHE 3/8x8 CLAHE 4/8x8   none
+class                                                                                                  
+Complex Cyst            2.742       2.774       2.742  2.493       0.282       0.275       0.268  0.350
+Dominant Follicle       3.107       3.154       3.178  2.734       0.315       0.307       0.300  0.371
+Normal                  2.790       2.635       2.554  2.926       0.300       0.271       0.247  0.392
+PCOS                    2.839       2.880       2.928  2.397       0.352       0.352       0.348  0.369
+Simple Cyst             2.450       2.439       2.402  2.454       0.301       0.284       0.273  0.391
+
+R3 - own CLAHE vs OpenCV: max |difference| = 0 grey levels over 300 runs
+
+R4 - dark-structure fidelity after Lee 7x7 (41 images):
+              interior_mean  interior_to_ring  interior_cv
+op                                                       
+none                34.495             0.282        0.906
+CLAHE 2/8x8         37.053             0.253        0.602
+global HE           69.992             0.361        0.723 
+                           interior_mean  interior_to_ring
+class        op                                          
+Simple Cyst  none                36.504             0.347
+             CLAHE 2/8x8         47.647             0.328
+             global HE           94.891             0.464
+Complex Cyst none                28.362             0.302
+             CLAHE 2/8x8         43.853             0.307
+             global HE           85.281             0.431
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_pipeline.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_filters.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_profile.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_histograms.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_clahe_tradeoff.png
+  saved C:\Users\dp\Desktop\CENG471_Ovarian_Project\outputs\phase2\real\fig_real_lee_window.png

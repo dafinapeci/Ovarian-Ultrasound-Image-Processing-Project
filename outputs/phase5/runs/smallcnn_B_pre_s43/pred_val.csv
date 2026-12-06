@@ -1,0 +1,97 @@
+rel_path,source,label,class_name,group,group_rep,p0,p1,p2,p3,p4,pred
+borna/Normal/Normal_5.jpg,borna,0,Normal,4,True,0.94213045,0.005963091,0.02455651,0.012005269,0.015344689,0
+borna/Normal/Normal_8.jpg,borna,0,Normal,7,True,0.9707144,0.00071978377,0.023818286,0.0034992988,0.0012482972,0
+borna/Normal/Normal_11.jpg,borna,0,Normal,10,True,0.9749535,0.019561328,0.0031187886,0.0007233581,0.0016430716,0
+borna/Normal/Normal_12.jpg,borna,0,Normal,11,True,0.55879,0.2342206,0.0049631535,0.01199141,0.19003488,0
+borna/Normal/Normal_14.jpg,borna,0,Normal,13,True,0.9396379,0.01847403,0.014017029,0.01391334,0.013957682,0
+borna/Normal/Normal_17.jpg,borna,0,Normal,16,True,0.8181732,0.019925723,0.05476032,0.012598237,0.094542556,0
+borna/PCO/PCO_8.jpg,borna,1,PCOS,45,True,0.0048861876,0.386489,0.0016681893,0.007931981,0.59902465,4
+borna/PCO/PCO_11.jpg,borna,1,PCOS,48,True,0.004505656,0.4352786,0.0069883903,0.04173826,0.5114891,4
+borna/PCO/PCO_13.jpg,borna,1,PCOS,50,True,0.0074931975,0.44003546,0.00092146144,0.008230412,0.54331946,4
+borna/PCO/PCO_20.jpg,borna,1,PCOS,57,True,0.0057433015,0.6072372,0.00037949247,0.0017494385,0.38489065,1
+borna/PCO/PCO_36.jpg,borna,1,PCOS,72,True,0.0085126385,0.48467463,0.00020735947,0.0014323422,0.5051731,4
+borna/PCO/PCO_47.jpg,borna,1,PCOS,83,True,0.0073213098,0.46674654,0.00053380366,0.002057286,0.523341,4
+borna/PCO/PCO_52.jpg,borna,1,PCOS,88,True,0.031677075,0.3482887,0.0049215746,0.011729588,0.60338306,4
+borna/PCO/PCO_65.jpg,borna,1,PCOS,99,True,0.0035145686,0.7569127,0.00018740413,0.0014210417,0.23796421,1
+borna/PCO/PCO_68.jpg,borna,1,PCOS,102,True,0.011384827,0.7268667,0.00015029804,0.0006578985,0.26094016,1
+borna/PCO/PCO_71.jpg,borna,1,PCOS,105,True,0.028602427,0.5669474,0.0066856197,0.010589126,0.38717544,1
+borna/PCO/PCO_77.jpg,borna,1,PCOS,111,True,0.007146732,0.6651343,0.0033425407,0.026711157,0.29766527,1
+borna/PCO/PCO_78.jpg,borna,1,PCOS,112,True,0.0038391864,0.7625496,0.0010764034,0.011353533,0.22118136,1
+borna/PCO/PCO_95.jpg,borna,1,PCOS,129,True,0.017582355,0.5576882,0.0045102485,0.007562904,0.41265634,1
+borna/PCO/PCO_105.jpg,borna,1,PCOS,139,True,0.018286312,0.43624517,0.0006133307,0.0023376842,0.5425175,4
+borna/PCO/PCO_106.jpg,borna,1,PCOS,140,True,0.0056478167,0.5950894,0.0014168412,0.0059645465,0.3918814,1
+borna/PCO/PCO_108.jpg,borna,1,PCOS,142,True,0.006601751,0.48071972,0.0006562787,0.0044758418,0.50754637,4
+kaggle/simple_cyst/simple_cyst_0011.jpg,kaggle,2,Simple Cyst,160,True,7.0085094e-05,1.0640992e-05,0.801341,0.19840592,0.0001724094,2
+kaggle/simple_cyst/simple_cyst_0014.jpg,kaggle,2,Simple Cyst,162,True,6.9373555e-06,2.4244262e-06,0.82157147,0.1784115,7.6438155e-06,2
+kaggle/simple_cyst/simple_cyst_0022.jpg,kaggle,2,Simple Cyst,169,True,0.00025006293,0.00022085702,0.64352494,0.35426402,0.0017400966,2
+kaggle/simple_cyst/simple_cyst_0025.jpg,kaggle,2,Simple Cyst,172,True,0.00016174754,3.2094085e-05,0.84771764,0.15202883,5.9737282e-05,2
+kaggle/simple_cyst/simple_cyst_0057.jpg,kaggle,2,Simple Cyst,200,True,0.0007263016,0.000695885,0.6467063,0.35012445,0.0017470138,2
+kaggle/simple_cyst/simple_cyst_0080.jpg,kaggle,2,Simple Cyst,221,True,0.010058018,0.035973538,0.49101603,0.34224597,0.12070644,2
+kaggle/simple_cyst/simple_cyst_0086.jpg,kaggle,2,Simple Cyst,226,True,0.00011805093,0.00047342165,0.7867969,0.21160837,0.0010031927,2
+kaggle/simple_cyst/simple_cyst_0098.jpg,kaggle,2,Simple Cyst,236,True,0.0001803066,0.0003019608,0.6758095,0.32269558,0.0010126103,2
+kaggle/simple_cyst/simple_cyst_0100.jpg,kaggle,2,Simple Cyst,238,True,0.00016672013,8.535051e-05,0.4745365,0.5249315,0.00027995394,3
+kaggle/simple_cyst/simple_cyst_0106.jpg,kaggle,2,Simple Cyst,244,True,0.0005861542,0.00012436125,0.7080697,0.2904049,0.0008148739,2
+kaggle/simple_cyst/simple_cyst_0117.jpg,kaggle,2,Simple Cyst,253,True,0.00083925953,0.0077205473,0.31067857,0.6668756,0.013886069,3
+kaggle/simple_cyst/simple_cyst_0119.jpg,kaggle,2,Simple Cyst,254,True,4.8797792e-05,9.199704e-05,0.4873218,0.5120319,0.00050543924,3
+kaggle/simple_cyst/simple_cyst_0123.jpg,kaggle,2,Simple Cyst,257,True,0.00013754402,6.387479e-05,0.48515207,0.51429594,0.00035053527,3
+kaggle/simple_cyst/simple_cyst_0128.jpg,kaggle,2,Simple Cyst,262,True,0.0004928868,0.0018727706,0.44158134,0.5479838,0.008069114,3
+kaggle/simple_cyst/simple_cyst_0132.jpg,kaggle,2,Simple Cyst,266,True,0.0003243902,0.0006199792,0.5963127,0.40095207,0.0017908737,2
+kaggle/simple_cyst/simple_cyst_0145.jpg,kaggle,2,Simple Cyst,277,True,0.0015374061,0.0068637133,0.5733617,0.38544914,0.032788083,2
+kaggle/simple_cyst/simple_cyst_0152.jpg,kaggle,2,Simple Cyst,283,True,0.0002982266,0.0001974257,0.58623254,0.41175163,0.0015202357,2
+kaggle/simple_cyst/simple_cyst_0163.jpg,kaggle,2,Simple Cyst,292,True,0.01205364,0.05442575,0.37201282,0.28972,0.27178773,2
+kaggle/simple_cyst/simple_cyst_0170.jpg,kaggle,2,Simple Cyst,297,True,9.453219e-05,2.02465e-05,0.8233765,0.17641173,9.708242e-05,2
+kaggle/simple_cyst/simple_cyst_0178.jpg,kaggle,2,Simple Cyst,301,True,3.5026962e-05,4.469031e-06,0.8272185,0.1726034,0.00013864323,2
+kaggle/simple_cyst/simple_cyst_0188.jpg,kaggle,2,Simple Cyst,310,True,2.0528776e-06,8.548466e-07,0.7719767,0.22801739,2.9792095e-06,2
+kaggle/simple_cyst/simple_cyst_0195.jpg,kaggle,2,Simple Cyst,317,True,0.005860319,0.017329052,0.50292456,0.3709584,0.102927685,2
+kaggle/simple_cyst/simple_cyst_0196.jpg,kaggle,2,Simple Cyst,318,True,0.012679118,0.006599823,0.4932331,0.3276384,0.15984954,2
+kaggle/simple_cyst/simple_cyst_0204.jpg,kaggle,2,Simple Cyst,326,True,0.00046349652,0.0005292052,0.5009932,0.4949473,0.003066809,2
+kaggle/simple_cyst/simple_cyst_0214.jpg,kaggle,2,Simple Cyst,333,True,0.015500693,0.019533902,0.5687842,0.33207077,0.06411054,2
+kaggle/simple_cyst/simple_cyst_0216.jpg,kaggle,2,Simple Cyst,335,True,0.004044007,0.0054513775,0.61922514,0.34905645,0.022223044,2
+kaggle/simple_cyst/simple_cyst_0220.jpg,kaggle,2,Simple Cyst,339,True,5.3942807e-05,0.0001736231,0.78872836,0.21068926,0.000354802,2
+kaggle/complex_cyst/complex_cyst_0004.jpg,kaggle,3,Complex Cyst,343,True,0.0001105281,0.000121137746,0.64316213,0.35567674,0.00092938234,2
+kaggle/complex_cyst/complex_cyst_0005.jpg,kaggle,3,Complex Cyst,344,True,2.0979938e-05,5.9628735e-05,0.30547854,0.69423795,0.00020291728,3
+kaggle/complex_cyst/complex_cyst_0023.jpg,kaggle,3,Complex Cyst,359,True,0.00012713445,0.00010789792,0.37158406,0.62746626,0.000714618,3
+kaggle/complex_cyst/complex_cyst_0027.jpg,kaggle,3,Complex Cyst,362,True,0.00014667744,7.2068215e-05,0.51209694,0.4873013,0.00038298927,2
+kaggle/complex_cyst/complex_cyst_0042.jpg,kaggle,3,Complex Cyst,377,True,9.838842e-05,0.00029694667,0.601121,0.39750084,0.0009827766,2
+kaggle/complex_cyst/complex_cyst_0050.jpg,kaggle,3,Complex Cyst,382,True,0.0003997098,0.0015099939,0.6428022,0.35192034,0.0033677164,2
+kaggle/complex_cyst/complex_cyst_0055.jpg,kaggle,3,Complex Cyst,387,True,0.0010840857,0.0004057271,0.48570505,0.50815505,0.0046500494,3
+kaggle/complex_cyst/complex_cyst_0057.jpg,kaggle,3,Complex Cyst,388,True,0.00018144846,0.000105841376,0.24002452,0.75926477,0.0004234378,3
+kaggle/complex_cyst/complex_cyst_0072.jpg,kaggle,3,Complex Cyst,400,True,0.0035824361,0.0018420991,0.6984859,0.2658953,0.030194309,2
+kaggle/complex_cyst/complex_cyst_0073.jpg,kaggle,3,Complex Cyst,401,True,1.6072818e-05,7.043263e-06,0.44105223,0.5588521,7.2599585e-05,3
+kaggle/complex_cyst/complex_cyst_0077.jpg,kaggle,3,Complex Cyst,405,True,0.0016046354,0.00043311628,0.48338875,0.51059496,0.003978429,3
+kaggle/complex_cyst/complex_cyst_0080.jpg,kaggle,3,Complex Cyst,408,True,0.0011283754,0.001236348,0.26972598,0.72072405,0.0071852207,3
+kaggle/complex_cyst/complex_cyst_0090.jpg,kaggle,3,Complex Cyst,417,True,4.1835614e-05,2.2960914e-05,0.39402348,0.6057189,0.00019282299,3
+kaggle/complex_cyst/complex_cyst_0092.jpg,kaggle,3,Complex Cyst,419,True,0.006479212,0.011164705,0.33126336,0.6019653,0.04912738,3
+kaggle/complex_cyst/complex_cyst_0093.jpg,kaggle,3,Complex Cyst,420,True,0.019295987,0.044528145,0.41587526,0.39929986,0.12100085,2
+kaggle/complex_cyst/complex_cyst_0103.jpg,kaggle,3,Complex Cyst,428,True,0.0012193705,0.0024197958,0.67730504,0.31257793,0.0064778654,2
+kaggle/complex_cyst/complex_cyst_0108.jpg,kaggle,3,Complex Cyst,432,True,1.0784205e-06,1.4998825e-06,0.5722388,0.42775285,5.732719e-06,2
+kaggle/complex_cyst/complex_cyst_0111.jpg,kaggle,3,Complex Cyst,435,True,7.345922e-05,0.00015560322,0.32852232,0.6704684,0.0007802162,3
+kaggle/complex_cyst/complex_cyst_0114.jpg,kaggle,3,Complex Cyst,437,True,0.029311063,0.044271246,0.37015936,0.41796842,0.13828991,3
+kaggle/complex_cyst/complex_cyst_0133.jpg,kaggle,3,Complex Cyst,451,True,0.00049487955,0.00012290486,0.6768384,0.32192475,0.00061903975,2
+kaggle/complex_cyst/complex_cyst_0141.jpg,kaggle,3,Complex Cyst,456,True,2.8506e-05,3.4184926e-05,0.4471206,0.55259854,0.00021816001,3
+kaggle/complex_cyst/complex_cyst_0143.jpg,kaggle,3,Complex Cyst,457,True,0.0011306012,0.002416473,0.68782353,0.30254403,0.0060853055,2
+kaggle/complex_cyst/complex_cyst_0187.jpg,kaggle,3,Complex Cyst,490,True,0.009459144,0.0129687805,0.3365174,0.5768721,0.064182624,3
+kaggle/complex_cyst/complex_cyst_0188.jpg,kaggle,3,Complex Cyst,491,True,0.00040854877,0.00068921736,0.24666488,0.7505829,0.0016545326,3
+kaggle/complex_cyst/complex_cyst_0212.jpg,kaggle,3,Complex Cyst,510,True,8.2764156e-05,0.0002231243,0.37140036,0.626829,0.0014646951,3
+kaggle/complex_cyst/complex_cyst_0221.jpg,kaggle,3,Complex Cyst,519,True,0.00013959272,0.00018158049,0.30180275,0.6954492,0.0024269612,3
+kaggle/complex_cyst/complex_cyst_0224.jpg,kaggle,3,Complex Cyst,522,True,3.4512523e-05,2.162356e-05,0.41077006,0.58899075,0.00018306692,3
+borna/Dominant_Follicle/Dominant_Follicle_1.jpg,borna,4,Dominant Follicle,527,True,0.0062962584,0.3147942,0.0011078012,0.009902581,0.6678992,4
+borna/Dominant_Follicle/Dominant_Follicle_5.jpg,borna,4,Dominant Follicle,531,True,0.008608767,0.12311769,0.002687615,0.011382504,0.8542034,4
+borna/Dominant_Follicle/Dominant_Follicle_8.jpg,borna,4,Dominant Follicle,534,True,0.004424969,0.33139053,0.002322713,0.010247538,0.65161425,4
+borna/Dominant_Follicle/Dominant_Follicle_20.jpg,borna,4,Dominant Follicle,546,True,0.02288683,0.35427848,0.0071981894,0.0125199165,0.6031165,4
+borna/Dominant_Follicle/Dominant_Follicle_21.jpg,borna,4,Dominant Follicle,547,True,0.008573312,0.42230186,0.001694909,0.0034921316,0.5639378,4
+borna/Dominant_Follicle/Dominant_Follicle_27.jpg,borna,4,Dominant Follicle,553,True,0.0082031945,0.17226586,0.0013947325,0.008267037,0.80986917,4
+borna/Dominant_Follicle/Dominant_Follicle_28.jpg,borna,4,Dominant Follicle,554,True,0.004991584,0.44108456,0.0012911862,0.0103821065,0.5422506,4
+borna/Dominant_Follicle/Dominant_Follicle_48.jpg,borna,4,Dominant Follicle,573,True,0.020955127,0.34455276,0.0026630594,0.004666021,0.62716305,4
+borna/Dominant_Follicle/Dominant_Follicle_50.jpg,borna,4,Dominant Follicle,575,True,0.006204198,0.22874115,0.0025923892,0.013751125,0.74871117,4
+borna/Dominant_Follicle/Dominant_Follicle_52.jpg,borna,4,Dominant Follicle,577,True,0.0037573876,0.55730444,0.0007408358,0.010813761,0.42738348,1
+borna/Dominant_Follicle/Dominant_Follicle_55.jpg,borna,4,Dominant Follicle,580,True,0.00766358,0.23438598,0.003560573,0.018274965,0.7361149,4
+borna/Dominant_Follicle/Dominant_Follicle_71.jpg,borna,4,Dominant Follicle,595,True,0.035701517,0.37014228,0.01780869,0.020424172,0.5559233,4
+borna/Dominant_Follicle/Dominant_Follicle_75.jpg,borna,4,Dominant Follicle,599,True,0.008026413,0.29712245,0.00052340457,0.0020843,0.6922435,4
+borna/Dominant_Follicle/Dominant_Follicle_93.jpg,borna,4,Dominant Follicle,616,True,0.011402762,0.21667321,0.002629353,0.0066056456,0.76268905,4
+borna/Dominant_Follicle/Dominant_Follicle_99.jpg,borna,4,Dominant Follicle,622,True,0.042884517,0.1924791,0.015906494,0.013251004,0.7354789,4
+borna/Dominant_Follicle/Dominant_Follicle_102.jpg,borna,4,Dominant Follicle,625,True,0.0045909174,0.50906754,0.0019151693,0.014698467,0.46972793,1
+borna/Dominant_Follicle/Dominant_Follicle_110.jpg,borna,4,Dominant Follicle,633,True,0.004051914,0.49736312,0.0011394351,0.0100605255,0.4873851,1
+borna/Dominant_Follicle/Dominant_Follicle_122.jpg,borna,4,Dominant Follicle,645,True,0.06580627,0.24293754,0.04476064,0.045914046,0.6005816,4
+borna/Dominant_Follicle/Dominant_Follicle_129.jpg,borna,4,Dominant Follicle,651,True,0.015989704,0.32918686,0.00086027384,0.0046194596,0.6493437,4
+borna/Dominant_Follicle/Dominant_Follicle_130.jpg,borna,4,Dominant Follicle,652,True,0.013815471,0.14852668,0.00064659154,0.00302671,0.8339845,4

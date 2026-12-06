@@ -1,0 +1,4 @@
+op,interior_mean,interior_to_ring,interior_cv
+none,34.495,0.282,0.906
+CLAHE 2/8x8,37.053,0.253,0.602
+global HE,69.992,0.361,0.723
