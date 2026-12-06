@@ -110,4 +110,4 @@ The per-phase notes (`docs/phase1…5`) contain more questions. These are the on
 - [ ] Write the assistance-tools statement in §8 according to the course policy, and personalise the learning outcomes.
 - [ ] Rebuild: `.venv\Scripts\python report\build_report.py`, then `powershell -ExecutionPolicy Bypass -File report\export_pdf.ps1`.
 - [ ] Slides: replace [SURNAME]/[STUDENT ID] and [personalise], and rehearse with the speaker notes.
-- [ ] Put the project under git (or zip it) so that the submitted version is identifiable (guideline §13).
+- [x] Project under git (first commit tagged `v0.9-draft`). After your final edits and rebuild: `git add -A`, `git commit -m "Final submission"`, `git tag -a v1.0-submission -m "Submitted version"`, and write the tag and commit hash in the report (guideline §13).
