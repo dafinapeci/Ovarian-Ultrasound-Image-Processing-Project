@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import Dataset
-from torchvision.transforms import v2 as T
+from .tv_compat import T
 
 from ..config import image_path
 from ..preprocessing.pipeline import params_from_config, preprocess

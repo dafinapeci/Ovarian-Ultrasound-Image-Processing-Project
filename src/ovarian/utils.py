@@ -55,8 +55,8 @@ def environment_report() -> dict[str, str]:
         try:
             m = __import__(mod)
             info[mod] = getattr(m, "__version__", "?")
-        except ImportError:
-            info[mod] = "not installed"
+        except (ImportError, OSError, RuntimeError) as e:     # missing, or blocked by Windows
+            info[mod] = "not installed" if isinstance(e, ImportError) else f"cannot be loaded ({e})"
     try:
         import torch
 

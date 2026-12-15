@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
-from torchvision.models import ResNet18_Weights, resnet18
+from .tv_compat import ResNet18_Weights, resnet18
 
 
 class SmallCNN(nn.Module):

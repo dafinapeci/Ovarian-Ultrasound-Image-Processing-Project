@@ -3,7 +3,7 @@
 Files:
 - **Report:** `report/report.md` (source) → `report/build_report.py` → `report/report.docx` → `report/export_pdf.ps1` → `report/report.pdf`.
 - **Slides:** `report/build_slides.py` → `report/slides.pptx`, with speaker notes on every slide.
-- **Demo:** `scripts/demo.py`.
+- **Demo:** `scripts/demo.py` (terminal) and `scripts/demo_gui.py` (window, same pipeline and numbers).
 - **Robustness test:** `scripts/phase6_robustness.py` → `outputs/phase6/robustness/`.
 
 ## 1. Robustness test (challenging cases, guideline §8)
@@ -37,7 +37,19 @@ Each of the 94 test scans is degraded **before** any processing and then predict
 - **B_seg** is hurt by severe depth attenuation: the Otsu mask changes when deep tissue darkens.
 - **Message:** preprocessing does not raise accuracy on clean scans, but it makes the network robust to acquisition changes. CLAHE re-equalises contrast and depth, and Lee absorbs extra speckle.
 
-## 2. Live demo run-sheet (about 3 minutes)
+## 2a. Live demo with the GUI (about 3 minutes, used in the presentation)
+
+`.venv\Scripts\python scripts\demo_gui.py` opens on test scan 32 (PCO_4, 11 segmented structures).
+1. **Step by step**, Right arrow through the 10 stages. Checked values: A_raw PCOS 0.82, B_pre PCOS 0.97.
+2. Move the CLAHE clip slider (e.g. 5) and the watershed α slider (e.g. 0.3): every stage updates; "Reset to frozen values".
+3. Choose test scan 30, challenging case low_contrast, severe: A_raw **Normal 0.37**, B_pre **PCOS 0.58**.
+4. Terminal, same numbers: `.venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe`
+   (or `scripts\demo.py --test 30 --perturb low_contrast --level severe`).
+
+If Windows Smart App Control blocks torchvision, the demo still runs through `src/ovarian/models/tv_compat.py`
+(see README); it was checked to reproduce all stored test predictions.
+
+## 2b. Live demo run-sheet, terminal version (about 3 minutes)
 
 Run from the project folder in PowerShell. Test the commands on the presentation laptop the day before: the first run loads PyTorch and takes about 10 s.
 

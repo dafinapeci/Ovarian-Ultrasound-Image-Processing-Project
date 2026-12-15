@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import torch
-from torchvision.transforms import v2 as T
+from .tv_compat import T
 
 from .data import IMAGENET_MEAN, IMAGENET_STD, make_input
 from .nets import build_model
