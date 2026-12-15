@@ -182,3 +182,14 @@ With Smart App Control switched on, Windows 11 may block PyTorch's CUDA library
   - the preprocessing cache (`outputs/cache/`), which `scripts/phase5_cache.py` regenerates.
   - the outputs of the simple version (`outputs/simple_version/`), which its scripts regenerate.
 - The submitted version is identified by its git tag (for example `v1.0-submission`) and commit hash.
+
+## License
+
+Copyright (c) 2026 Dafina Peci. The code, documentation, report and figures of this project are
+released under the [MIT License](LICENSE).
+
+Third-party material keeps its own terms and is **not** covered by this licence:
+- **Borna et al. (2025) ultrasound images:** CC BY 4.0, [GitHub](https://github.com/HananSaadat/ovarian_ultrasound_dataset). Not redistributed here.
+- **Kaggle Ovarian Ultrasound Image Dataset:** the terms on its [Kaggle page](https://www.kaggle.com/datasets/ucimachinelearning/ovarian-ultrasound-image-dataset). Not redistributed here.
+- **ResNet-18 architecture and ImageNet weights:** torchvision, BSD-3-Clause. The weights are downloaded by torchvision and not stored here.
+- **Libraries:** the libraries in `requirements.txt` keep their own licences.
