@@ -15,6 +15,7 @@ Run it from the project folder. Each step shows one part of the project on one T
     .venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe
                                                                 PART 6: damaged image, A vs B
     .venv\Scripts\python simple_version\demo.py all --test 30     everything in one figure
+    .venv\Scripts\python simple_version\demo.py scores            accuracy and F1 on all 94 test scans
 
 Extra options: --model smallcnn (my own network), --no-show (only save the figure)
 The figures are saved in outputs/simple_version/demo/
@@ -27,6 +28,7 @@ import warnings
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
+import pandas as pd
 
 from ovarian_project import *
 
@@ -316,9 +318,33 @@ def step_all(args):
     finish(fig, "all", args)
 
 
+def step_scores(args):
+    # the final numbers on the 94 test scans, read from the saved results (nothing is trained again)
+    n = 94
+    table = pd.read_csv(PROJECT / "outputs" / "phase5" / "eval" / "ensemble.csv")
+    table = table[table["variant"].isin(["A_raw", "B_pre"])]
+    print(f"\nRESULTS on the {n} test scans (mean of the 3 networks):\n")
+    print(f"{'network':10s} {'input':18s} {'accuracy':>16s} {'macro-F1':>9s}")
+    for _, r in table.iterrows():
+        right = round(r["accuracy"] * n)
+        text = "raw (A)" if r["variant"] == "A_raw" else "preprocessed (B)"
+        print(f"{r['model']:10s} {text:18s} {100 * r['accuracy']:6.1f} % ({right}/{n}) {r['macro_f1']:9.3f}")
+    rf = pd.read_csv(PROJECT / "outputs" / "phase5" / "eval" / "baselines.csv").iloc[0]
+    print(f"{'forest':10s} {'size/shape numbers':18s} {100 * rf['accuracy']:6.1f} % "
+          f"({round(rf['accuracy'] * n)}/{n}) {rf['macro_f1']:9.3f}")
+    print("\nmacro-F1 = mean F1 of the 5 classes. It is my main score, because Normal has only 5 test scans.")
+
+    damaged = pd.read_csv(PROJECT / "outputs" / "phase6" / "robustness" / "robustness.csv")
+    damaged = damaged[(damaged["model"] == "resnet18") & (damaged["condition"] != "none")]
+    a = damaged[damaged["variant"] == "A_raw"]["macro_f1"].to_numpy()
+    b = damaged[damaged["variant"] == "B_pre"]["macro_f1"].to_numpy()
+    print(f"\ndamaged test scans (10 kinds), ResNet-18 mean macro-F1: raw {a.mean():.3f}, "
+          f"preprocessed {b.mean():.3f}, preprocessed better in {(b > a).sum()} of {len(a)}")
+
+
 STEPS = {"list": step_list, "data": step_data, "prepare": step_prepare, "clahe": step_clahe,
          "lee": step_lee, "segment": step_segment, "features": step_features, "cnn": step_cnn,
-         "robust": step_robust, "all": step_all}
+         "robust": step_robust, "all": step_all, "scores": step_scores}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

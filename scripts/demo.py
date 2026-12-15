@@ -14,6 +14,7 @@ resolution) to show a challenging case.
     .venv\\Scripts\\python scripts\\demo.py --image path\\to\\scan.png
     .venv\\Scripts\\python scripts\\demo.py --test 12 --perturb speckle --level severe
     .venv\\Scripts\\python scripts\\demo.py --list                   # list the test scans
+    .venv\\Scripts\\python scripts\\demo.py --scores                 # accuracy / F1 on all 94 test scans
 Add --model smallcnn for the own CNN, --no-show to only save the figure (outputs/demo/).
 Only TEST scans (never seen in training) should be used to show predictions.
 """
@@ -66,6 +67,37 @@ def pick_image(cfg, args) -> tuple[Path, dict | None]:
     return image_path(cfg, row["rel_path"]), row
 
 
+def print_scores(cfg) -> None:
+    """Overall success on the 94 held-out test scans (saved by Phase 5 and Phase 6, nothing is retrained)."""
+    out = cfg["paths"]["outputs"]
+    ens = pd.read_csv(out / "phase5" / "eval" / "ensemble.csv")
+    ens = ens[ens["variant"].isin(VARIANTS)].set_index(["model", "variant"])
+    n = 94
+    print(f"\nTEST RESULTS on {n} scans never used in training (mean of 3 seeds per network)\n")
+    print(f"{'model':10s} {'input':16s} {'accuracy':>16s} {'balanced acc.':>14s} {'macro-F1':>9s}"
+          f" {'Kaggle cysts F1':>16s} {'Borna F1':>9s}")
+    for (model, v), r in ens.iterrows():
+        right = int(round(r["accuracy"] * n))
+        name = "raw (A)" if v == "A_raw" else "preprocessed (B)"
+        print(f"{model:10s} {name:16s} {100 * r['accuracy']:6.1f} % ({right:2d}/{n})"
+              f" {100 * r['balanced_accuracy']:12.1f} % {r['macro_f1']:9.3f} {r['kaggle_macro_f1']:16.3f}"
+              f" {r['borna_macro_f1']:9.3f}")
+    base = pd.read_csv(out / "phase5" / "eval" / "baselines.csv").iloc[0]
+    print(f"{'baseline':10s} {'RF on features':16s} {100 * base['accuracy']:6.1f} % "
+          f"({int(round(base['accuracy'] * n)):2d}/{n}) {100 * base['balanced_accuracy']:12.1f} %"
+          f" {base['macro_f1']:9.3f}")
+    print("\nMacro-F1 is the main score: Normal has only 5 test scans, so plain accuracy hides its errors.")
+
+    rob = pd.read_csv(out / "phase6" / "robustness" / "robustness.csv")
+    rob = rob[(rob["condition"] != "none") & rob["variant"].isin(VARIANTS)]
+    print(f"\nROBUSTNESS: the same test scans damaged on purpose ({rob['condition'].nunique()} kinds x 2 levels)")
+    for model, d in rob.groupby("model"):
+        piv = d.pivot_table(index=["condition", "level"], columns="variant", values="macro_f1")
+        wins = int((piv["B_pre"] > piv["A_raw"]).sum())
+        print(f"  {model:9s} mean macro-F1  raw (A) {piv['A_raw'].mean():.3f}   preprocessed (B) "
+              f"{piv['B_pre'].mean():.3f}   B better in {wins}/{len(piv)} conditions")
+
+
 def overlay_labels(gray: np.ndarray, labels: np.ndarray) -> np.ndarray:
     rgb = np.dstack([gray] * 3).astype(np.float32) / 255
     rng = np.random.default_rng(1)
@@ -86,6 +118,7 @@ def main() -> None:
     g.add_argument("--test", type=int, default=0)
     g.add_argument("--random", action="store_true")
     g.add_argument("--list", action="store_true")
+    g.add_argument("--scores", action="store_true", help="print accuracy and F1 on all 94 test scans")
     ap.add_argument("--perturb", default="none", choices=["none", *LEVELS])
     ap.add_argument("--level", default="severe", choices=["moderate", "severe"])
     ap.add_argument("--model", default="resnet18", choices=["resnet18", "smallcnn"])
@@ -93,6 +126,9 @@ def main() -> None:
     args = ap.parse_args()
 
     cfg = load_config()
+    if args.scores:
+        print_scores(cfg)
+        return
     viz.apply_style()
     names = cfg["class_names"]
     path, row = pick_image(cfg, args)

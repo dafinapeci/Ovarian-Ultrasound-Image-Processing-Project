@@ -118,6 +118,7 @@ trained from scratch (`src/ovarian/models/`). Input variants and hyper-parameter
 .venv\Scripts\python scripts\phase6_robustness.py   # degraded test scans, A vs B (~8 min) -> outputs/phase6/robustness/
 .venv\Scripts\python scripts\phase6_diagram.py      # pipeline block diagram + Grad-CAM crop -> outputs/phase6/
 .venv\Scripts\python scripts\demo.py --random       # LIVE DEMO: one test scan through the whole pipeline
+.venv\Scripts\python scripts\demo.py --scores       # accuracy / macro-F1 on all 94 test scans + robustness summary
 .venv\Scripts\python scripts\demo.py --test 30 --perturb low_contrast --level severe
 .venv\Scripts\python scripts\demo_gui.py           # LIVE DEMO, window version (same pipeline, same numbers)
 ```
@@ -154,6 +155,7 @@ CLAHE vs OpenCV, phantoms and CNN probabilities). Its outputs go to `outputs/sim
 .venv\Scripts\python simple_version\demo.py list
 .venv\Scripts\python simple_version\demo.py segment --test 32
 .venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe
+.venv\Scripts\python simple_version\demo.py scores
 .venv\Scripts\python simple_version\experiments.py phase2_phantom
 ```
 

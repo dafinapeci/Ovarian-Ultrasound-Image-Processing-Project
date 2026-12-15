@@ -44,6 +44,7 @@ Each of the 94 test scans is degraded **before** any processing and then predict
 3. Choose test scan 30, challenging case low_contrast, severe: A_raw **Normal 0.37**, B_pre **PCOS 0.58**.
 4. Terminal, same numbers: `.venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe`
    (or `scripts\demo.py --test 30 --perturb low_contrast --level severe`).
+5. Terminal, overall result: `.venv\Scripts\python scripts\demo.py --scores` (ResNet-18: 88.3 % accuracy, 83 of 94; macro-F1 0.823; preprocessed input better in 10 of 10 damage conditions).
 
 If Windows Smart App Control blocks torchvision, the demo still runs through `src/ovarian/models/tv_compat.py`
 (see README); it was checked to reproduce all stored test predictions.
