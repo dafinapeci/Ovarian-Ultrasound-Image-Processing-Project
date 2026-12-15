@@ -1,8 +1,7 @@
-# Phase 6: Robustness Test, Live Demo, Report, Slides and Defense
+# Phase 6: Robustness Test, Live Demo and Defense
 
 Files:
-- **Report:** `report/report.md` (source) → `report/build_report.py` → `report/report.docx` → `report/export_pdf.ps1` → `report/report.pdf`.
-- **Slides:** `report/build_slides.py` → `report/slides.pptx`, with speaker notes on every slide.
+- **Report and slides:** submitted to the university directly; not part of this repository.
 - **Demo:** `scripts/demo.py` (terminal) and `scripts/demo_gui.py` (window, same pipeline and numbers).
 - **Robustness test:** `scripts/phase6_robustness.py` → `outputs/phase6/robustness/`.
 
@@ -111,15 +110,6 @@ The per-phase notes (`docs/phase1…5`) contain more questions. These are the on
 14. *Why is Normal recall low?* Only 27 training scans; the images are screen photos; and Normal ovaries with some follicles look like PCOS.
 
 **Implementation**
-15. *What is your own code and what is external?* External: NumPy, OpenCV, scikit-image, SciPy, scikit-learn, PyTorch/torchvision, and the ImageNet weights. Mine: everything in `src/ovarian/` and `scripts/` (Report §1.5). CLAHE and Otsu were re-implemented and checked bit-exact against OpenCV.
+15. *What is your own code and what is external?* External: NumPy, OpenCV, scikit-image, SciPy, scikit-learn, PyTorch/torchvision, and the ImageNet weights. Mine: everything in `src/ovarian/` and `scripts/` (see the README). CLAHE and Otsu were re-implemented and checked bit-exact against OpenCV.
 16. *How long does one image take?* About 45 ms preprocessing, 70 ms segmentation, 25 ms features, and about 0.9 s for 3 ResNet-18 seeds with Grad-CAM on CPU.
 17. *How would you deploy it?* Package the standardisation + CLAHE + Lee + ResNet-18 B_pre model, since it is the most robust, with Grad-CAM shown to the clinician. It needs validation on external data before any clinical use.
-
-## 5. Before submission: checklist
-- [ ] Fill in the cover page: surname, student ID, instructor, date (`report/report.md` front matter, or directly in Word).
-- [ ] Check the `[TO VERIFY]` notes in §2.1: Rousanuzzaman 2024 and Usha & Sandya 2013 could not be read online; the Gupta & Fatima dataset is unknown.
-- [ ] Fill in `[accessed: DATE]` in the references, the Kaggle license, and `[VERIFY]` for the IDE.
-- [ ] Write the assistance-tools statement in §8 according to the course policy, and personalise the learning outcomes.
-- [ ] Rebuild: `.venv\Scripts\python report\build_report.py`, then `powershell -ExecutionPolicy Bypass -File report\export_pdf.ps1`.
-- [ ] Slides: replace [SURNAME]/[STUDENT ID] and [personalise], and rehearse with the speaker notes.
-- [x] Project under git (first commit tagged `v0.9-draft`). After your final edits and rebuild: `git add -A`, `git commit -m "Final submission"`, `git tag -a v1.0-submission -m "Submitted version"`, and write the tag and commit hash in the report (guideline §13).

@@ -29,7 +29,7 @@ CENG471_Ovarian_Project/
 │   ├── phase<N>/...             # report-ready figures (300 dpi) + CSV/JSON tables per phase
 │   └── cache/                   # recomputable intermediates (git-ignored)
 ├── docs/                        # phase notes: theory, parameter justification, defense Q&A
-└── report/                      # report draft + slides
+└── LICENSE                      # MIT licence
 ```
 
 ## Data (two sources, read in place; paths in `configs/config.yaml` → `sources`)
@@ -112,7 +112,7 @@ trained from scratch (`src/ovarian/models/`). Input variants and hyper-parameter
 `configs/config.yaml` → `phase5`. Seeds 42, 43, 44. Checkpoints are written to
 `outputs/checkpoints/` (git-ignored). See `docs/phase5_cnn.md`.
 
-## Phase 6: robustness test, live demo, report and slides
+## Phase 6: robustness test and live demo
 
 ```powershell
 .venv\Scripts\python scripts\phase6_robustness.py   # degraded test scans, A vs B (~8 min) -> outputs/phase6/robustness/
@@ -120,9 +120,6 @@ trained from scratch (`src/ovarian/models/`). Input variants and hyper-parameter
 .venv\Scripts\python scripts\demo.py --random       # LIVE DEMO: one test scan through the whole pipeline
 .venv\Scripts\python scripts\demo.py --test 30 --perturb low_contrast --level severe
 .venv\Scripts\python scripts\demo_gui.py           # LIVE DEMO, window version (same pipeline, same numbers)
-.venv\Scripts\python report\build_report.py         # report/report.md -> report/report.docx
-powershell -ExecutionPolicy Bypass -File report\export_pdf.ps1   # Word: update TOC, export report.pdf
-.venv\Scripts\python report\build_slides.py         # report/slides.pptx (speaker notes included)
 ```
 
 The demo opens a figure window. Add `--no-show` to only save it to `outputs/demo/`. See
@@ -174,8 +171,10 @@ With Smart App Control switched on, Windows 11 may block PyTorch's CUDA library
   3e-7). Training with ImageNet weights and augmentation still needs real torchvision.
 
 ## Version control: what is and is not in the repository
-- **Tracked:** all code (`src/`, `scripts/`, `simple_version/`, `report/*.py`), the config, the split files (`data/splits/`),
-  the phase write-ups (`docs/`), the result figures and CSVs (`outputs/phase*/`), and the built report and slides.
+- **Tracked:** all code (`src/`, `scripts/`, `simple_version/`), the config, the split files (`data/splits/`),
+  the phase write-ups (`docs/`), and the result figures and CSVs (`outputs/phase*/`).
+- **Not in this repository:** the written report and the presentation slides. They are submitted to the university
+  directly.
 - **Not tracked** (see `.gitignore`):
   - the dataset images (`data/raw/`, the Kaggle folder), because they are third-party; download them from the links above;
   - the trained weights (`outputs/checkpoints/`, `*.pt`, about 0.8 GB), which `scripts/phase5_train.py` regenerates;
@@ -185,7 +184,7 @@ With Smart App Control switched on, Windows 11 may block PyTorch's CUDA library
 
 ## License
 
-Copyright (c) 2026 Dafina Peci. The code, documentation, report and figures of this project are
+Copyright (c) 2026 Dafina Peci. The code, documentation and figures of this project are
 released under the [MIT License](LICENSE).
 
 Third-party material keeps its own terms and is **not** covered by this licence:
