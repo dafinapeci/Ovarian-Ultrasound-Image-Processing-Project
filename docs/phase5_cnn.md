@@ -55,7 +55,7 @@ See `outputs/phase5/fig_input_variants.png`.
   follows the geometric transforms.
 - **Checkpoint:** the epoch with the best validation macro-F1.
 - **Seeds:** 42, 43, 44, i.e. 3 runs per (network, variant). 27 runs in total on CPU,
-  about 7 h.
+  about 5 h (4.9 h for the final runs).
 - **Reproducibility:** retraining the SmallCNN seed-42 runs gave identical validation scores
   and best epochs (A_raw 0.841 at epoch 29, B_pre 0.782 at 16, B_seg 0.806 at 16), so the
   pipeline is deterministic.

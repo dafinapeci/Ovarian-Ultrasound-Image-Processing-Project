@@ -102,7 +102,7 @@ aspect, echo ratio, counts). See `docs/phase4_features.md`.
 
 ```powershell
 .venv\Scripts\python scripts\phase5_cache.py       # build the 256x256 input images of every variant (~10 min)
-.venv\Scripts\python scripts\phase5_train.py       # all 27 runs on CPU (~7 h); restart to resume
+.venv\Scripts\python scripts\phase5_train.py       # all 27 runs on CPU (~5 h); restart to resume
 .venv\Scripts\python scripts\phase5_evaluate.py    # test metrics, paired tests, figures -> outputs/phase5/eval/
 .venv\Scripts\python scripts\phase5_gradcam.py     # where the networks look -> outputs/phase5/gradcam/
 ```

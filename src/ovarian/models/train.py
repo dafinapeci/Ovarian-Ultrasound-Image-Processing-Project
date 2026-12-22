@@ -62,13 +62,15 @@ def run_name(model: str, variant: str, seed: int) -> str:
 
 def train_run(cfg: dict, model_name: str, variant: str, seed: int, log=print) -> Path:
     out = cfg["paths"]["outputs"] / "phase5" / "runs" / run_name(model_name, variant, seed)
-    if (out / "meta.json").exists():
+    ck_dir = cfg["paths"]["outputs"] / "checkpoints"
+    ck = ck_dir / f"{out.name}.pt"
+    # finished = results AND weights exist (a fresh clone has the results but not the weights)
+    if (out / "meta.json").exists() and ck.exists():
         log(f"skip {out.name} (done)")
         return out
     out.mkdir(parents=True, exist_ok=True)
-    ck_dir = cfg["paths"]["outputs"] / "checkpoints"
     ck_dir.mkdir(parents=True, exist_ok=True)
-    ck = ck_dir / f"{out.name}.pt"
+    (out / "meta.json").unlink(missing_ok=True)   # written again at the end: an interrupted run is not "done"
     hp = cfg["phase5"]["models"][model_name]
     p5 = cfg["phase5"]
     g = seed_everything(seed)

@@ -2,7 +2,7 @@
 
 Order: seed by seed, main experiments first (A_raw, B_pre, B_seg), then the ablations, so
 that partial results are already meaningful if the queue is interrupted. Finished runs are
-skipped, so the script can simply be restarted to resume.
+skipped (results and weights both exist), so the script can simply be restarted to resume.
     .venv\\Scripts\\python scripts\\phase5_train.py                     # everything
     .venv\\Scripts\\python scripts\\phase5_train.py --models smallcnn   # subset
     .venv\\Scripts\\python scripts\\phase5_train.py --dry-run           # list the queue
