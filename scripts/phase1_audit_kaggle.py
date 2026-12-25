@@ -2,7 +2,7 @@
 
 Answers: how many genuinely different scans does each Kaggle class contain? This is the
 evidence for replacing the Kaggle Normal / PCOS / Dominant-Follicle folders by the Borna
-et al. (2025) data (see docs/phase1_dataset.md).
+et al. (2025) data.
 
 Outputs, in outputs/phase1/kaggle_audit/:
   duplication_audit.csv        per class: files -> MD5-unique -> pHash groups -> scan groups

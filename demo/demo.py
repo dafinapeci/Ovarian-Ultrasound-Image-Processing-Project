@@ -4,18 +4,18 @@ OVARIAN ULTRASOUND PROJECT - step by step demo for the presentation
 Run it from the project folder. Each step shows one part of the project on one TEST scan
 (test scans were never used for training, so the result is fair).
 
-    .venv\Scripts\python simple_version\demo.py list              the 94 test scans and their class
-    .venv\Scripts\python simple_version\demo.py data              PART 1: copies in Kaggle, my split
-    .venv\Scripts\python simple_version\demo.py prepare --test 30 PART 2: grey, marks, letterbox, scan area
-    .venv\Scripts\python simple_version\demo.py clahe --test 30   PART 2: histogram equalisation vs CLAHE
-    .venv\Scripts\python simple_version\demo.py lee --test 30     PART 2: the Lee speckle filter
-    .venv\Scripts\python simple_version\demo.py segment --test 30 PART 3: threshold, opening, watershed
-    .venv\Scripts\python simple_version\demo.py features --test 30  PART 4: size and shape numbers
-    .venv\Scripts\python simple_version\demo.py cnn --test 30     PART 5: raw (A) vs preprocessed (B) + Grad-CAM
-    .venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe
+    .venv\Scripts\python demo\demo.py list              the 94 test scans and their class
+    .venv\Scripts\python demo\demo.py data              PART 1: copies in Kaggle, my split
+    .venv\Scripts\python demo\demo.py prepare --test 30 PART 2: grey, marks, letterbox, scan area
+    .venv\Scripts\python demo\demo.py clahe --test 30   PART 2: histogram equalisation vs CLAHE
+    .venv\Scripts\python demo\demo.py lee --test 30     PART 2: the Lee speckle filter
+    .venv\Scripts\python demo\demo.py segment --test 30 PART 3: threshold, opening, watershed
+    .venv\Scripts\python demo\demo.py features --test 30  PART 4: size and shape numbers
+    .venv\Scripts\python demo\demo.py cnn --test 30     PART 5: raw (A) vs preprocessed (B) + Grad-CAM
+    .venv\Scripts\python demo\demo.py robust --test 30 --damage low_contrast --level severe
                                                                 PART 6: damaged image, A vs B
-    .venv\Scripts\python simple_version\demo.py all --test 30     everything in one figure
-    .venv\Scripts\python simple_version\demo.py scores            accuracy and F1 on all 94 test scans
+    .venv\Scripts\python demo\demo.py all --test 30     everything in one figure
+    .venv\Scripts\python demo\demo.py scores            accuracy and F1 on all 94 test scans
 
 Extra options: --model smallcnn (my own network), --no-show (only save the figure)
 The figures are saved in outputs/simple_version/demo/
@@ -321,7 +321,7 @@ def step_all(args):
 def step_scores(args):
     # the final numbers on the 94 test scans, read from the saved results (nothing is trained again)
     n = 94
-    table = pd.read_csv(PROJECT / "outputs" / "phase5" / "eval" / "ensemble.csv")
+    table = pd.read_csv(RESULTS / "phase5" / "eval" / "ensemble.csv")
     table = table[table["variant"].isin(["A_raw", "B_pre"])]
     print(f"\nRESULTS on the {n} test scans (mean of the 3 networks):\n")
     print(f"{'network':10s} {'input':18s} {'accuracy':>16s} {'macro-F1':>9s}")
@@ -329,12 +329,12 @@ def step_scores(args):
         right = round(r["accuracy"] * n)
         text = "raw (A)" if r["variant"] == "A_raw" else "preprocessed (B)"
         print(f"{r['model']:10s} {text:18s} {100 * r['accuracy']:6.1f} % ({right}/{n}) {r['macro_f1']:9.3f}")
-    rf = pd.read_csv(PROJECT / "outputs" / "phase5" / "eval" / "baselines.csv").iloc[0]
+    rf = pd.read_csv(RESULTS / "phase5" / "eval" / "baselines.csv").iloc[0]
     print(f"{'forest':10s} {'size/shape numbers':18s} {100 * rf['accuracy']:6.1f} % "
           f"({round(rf['accuracy'] * n)}/{n}) {rf['macro_f1']:9.3f}")
     print("\nmacro-F1 = mean F1 of the 5 classes. It is my main score, because Normal has only 5 test scans.")
 
-    damaged = pd.read_csv(PROJECT / "outputs" / "phase6" / "robustness" / "robustness.csv")
+    damaged = pd.read_csv(RESULTS / "phase6" / "robustness" / "robustness.csv")
     damaged = damaged[(damaged["model"] == "resnet18") & (damaged["condition"] != "none")]
     a = damaged[damaged["variant"] == "A_raw"]["macro_f1"].to_numpy()
     b = damaged[damaged["variant"] == "B_pre"]["macro_f1"].to_numpy()

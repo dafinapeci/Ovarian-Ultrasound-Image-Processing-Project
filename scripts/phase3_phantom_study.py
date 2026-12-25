@@ -132,7 +132,7 @@ def main() -> None:
     # absolute marker dynamic h (pixels) and scale-relative dynamic alpha (fraction of the
     # component's largest inscribed radius). On phantoms (perfect circles) a tiny absolute h is
     # best; on real training images it cut irregular cysts into pieces, so the RELATIVE rule is
-    # used in the pipeline and alpha is tuned here (docs/phase3_segmentation.md).
+    # used in the pipeline and alpha is tuned here.
     alphas = (0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
     grid = ([{**chosen, "watershed": "none"}] +
             [{**chosen, "watershed": w, "h": h, "smooth": sm} for w in ("distance", "gradient")

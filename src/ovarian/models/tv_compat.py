@@ -11,7 +11,7 @@ robustness test) needs only three torchvision pieces:
 
 They are re-created below with the SAME module names (conv1, bn1, layer1..4, fc, ...), so the
 same checkpoint files load without any key change. The fallback reproduces the stored test-set
-probabilities (checked on all 94 test scans, see docs/phase6_demo_and_defense.md).
+probabilities (checked on all 94 test scans).
 Training with the ImageNet weights and the random augmentations still needs real torchvision.
 """
 from __future__ import annotations

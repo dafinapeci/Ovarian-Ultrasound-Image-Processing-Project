@@ -7,7 +7,7 @@ Phase 5 (Experiment B). All parameters come from configs/config.yaml -> ``prepro
       -> speckle filter (adaptive Lee by default)
       -> background outside the scan sector set to 0
 
-Order CLAHE -> filter was chosen experimentally (phantom experiment E2, docs/phase2_*.md).
+Order CLAHE -> filter was chosen experimentally (phantom experiment E2).
 """
 from __future__ import annotations
 

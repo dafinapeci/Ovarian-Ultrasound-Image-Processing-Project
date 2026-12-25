@@ -115,7 +115,7 @@ def main() -> None:
     # ------------------------------------------------------------------ E2 order of operations
     # default CLAHE (clip 2, 8x8) - the usual literature setting - only to compare ORDERS.
     # Run for the phantom-optimal window AND for the 7x7 window used on real images
-    # (real tissue texture is over-smoothed by large windows, see docs/phase2_preprocessing.md).
+    # (real tissue texture is over-smoothed by large windows, see outputs/phase2/real).
     windows = sorted({chosen_params["win"], 7}) if chosen == "lee" else [None]
     rows = []
     for win in windows:

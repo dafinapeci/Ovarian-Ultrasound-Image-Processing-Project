@@ -1,9 +1,9 @@
 """
 OVARIAN ULTRASOUND PROJECT
-All the methods of my project in one file.
+DAFINA PECI 22118080094
 CENG471 Image Processing, Gazi University, 2026 Fall
 
-The file is split in parts. To jump to a part, search for its name, for example "PART 3".
+The file is split in parts for better understanding.
 
   PART 0  settings and small helpers
   PART 1  data: find duplicate images, make the train / val / test split
@@ -46,17 +46,20 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 # folders
 PROJECT = Path(__file__).resolve().parents[1]          # the main project folder
-SPLIT_FOLDER = PROJECT / "data" / "splits"             # train.csv, val.csv, test.csv
-KAGGLE_FOLDER = Path.home() / "Desktop" / "Ovarian-Ultrasound-Image-Dataset" / "Ovarian_US"
+SPLIT_FOLDER = PROJECT / "data" / "splits"             # train.csv, val.csv, test.csv, all.csv
 BORNA_FOLDER = PROJECT / "data" / "raw" / "borna"
-TRAINED_MODELS = PROJECT / "outputs" / "checkpoints"    # the models i trained for the report
-TRAINED_RUNS = PROJECT / "outputs" / "phase5" / "runs"  # their predictions
-CACHE_FOLDER = PROJECT / "outputs" / "cache" / "phase5" # ready made CNN input images
-OUTPUT = PROJECT / "outputs" / "simple_version"         # this simple version saves here
+KAGGLE_FOLDER = PROJECT / "data" / "raw" / "kaggle"
+if not KAGGLE_FOLDER.exists():                         # else the dataset folder on the desktop
+    KAGGLE_FOLDER = Path.home() / "Desktop" / "Ovarian-Ultrasound-Image-Dataset" / "Ovarian_US"
+TRAINED_MODELS = PROJECT / "outputs" / "checkpoints"   # the models i trained for the report
+RESULTS = PROJECT / "outputs"                          # the saved results of the report
+TRAINED_RUNS = RESULTS / "phase5" / "runs"             # the predictions of the models
+CACHE_FOLDER = RESULTS / "cache" / "phase5"            # ready made CNN input images
+OUTPUT = PROJECT / "outputs" / "simple_version"        # the demo folder saves its new files here
 
 SEED = 42
 
-# the 5 classes. the order gives the number of the class (Normal = 0 ... Dominant Follicle = 4)
+# the 5 classes. the order gives the number of the class
 # (class name, source, folder name)
 CLASSES = [
     ("Normal", "borna", "Normal"),
@@ -122,7 +125,7 @@ MODEL_SETTINGS = {
                  "lr": 1e-3, "weight_decay": 1e-4, "max_epochs": 35, "patience": 8, "min_epochs": 15},
 }
 
-# the same 5 colours for the 5 classes in every figure
+# the same 5 colors for the 5 classes in every figure
 COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]
 
 
@@ -147,7 +150,7 @@ def read_image(path, flags=cv2.IMREAD_UNCHANGED):
 
 
 def image_path(rel_path):
-    # "kaggle/simple_cyst/simple_0001.jpg" -> the real file on my computer
+    # "kaggle/simple_cyst/simple_0001.jpg" -> the real file on the computer
     source, rest = rel_path.split("/", 1)
     if source == "kaggle":
         return KAGGLE_FOLDER / rest
@@ -194,6 +197,9 @@ def list_images(classes):
             class_folder = KAGGLE_FOLDER / folder
         else:
             class_folder = BORNA_FOLDER / folder
+        if not class_folder.exists():
+            raise SystemExit(f"{class_folder} is missing. Only the images of the final dataset are here.\n"
+                             "For this step, download the full Kaggle dataset (link in README.md).")
         for p in sorted(class_folder.iterdir()):
             if p.suffix.lower() in IMAGE_EXTENSIONS:
                 rows.append({"rel_path": f"{source}/{folder}/{p.name}", "source": source,
@@ -202,7 +208,7 @@ def list_images(classes):
 
 
 def describe_image(path):
-    # size, colour and brightness of one image, and its MD5 code
+    # size, color and brightness of one image, and its MD5 code
     raw = Path(path).read_bytes()
     info = {"file_kb": len(raw) / 1024, "md5": hashlib.md5(raw).hexdigest()}
     img = read_image(path)
@@ -218,7 +224,7 @@ def describe_image(path):
     if channels >= 3:
         bgr = img[:, :, :3].astype(np.int16)
         # ultrasound is grey, so R, G and B are almost the same
-        # a big difference between them means a coloured mark on the image
+        # a big difference between them means a colored mark on the image
         spread = bgr.max(axis=2) - bgr.min(axis=2)
         info["colored_pixel_frac"] = float((spread > 25).mean())
         gray = 0.114 * bgr[..., 0] + 0.587 * bgr[..., 1] + 0.299 * bgr[..., 2]
@@ -724,7 +730,7 @@ def lee_weight_map(img, win=LEE_WINDOW):
 
 def frost(img, win=5, damping=2.0):
     """Frost filter (1982), my own code. A weighted mean with weights exp(-K * Ci^2 * distance).
-    plain tissue -> wide weights (smooth). edge -> weights only on the centre pixel (keep)."""
+    plain tissue -> wide weights (smooth). edge -> weights only on the center pixel (keep)."""
     g = img.astype(np.float32) / 255.0
     mean, var = local_mean_and_variance(g, win)
     ci2 = var / (mean * mean + 1e-6)
@@ -1806,13 +1812,18 @@ def to_tensor(rgb):
     return T.Normalize(IMAGENET_MEAN, IMAGENET_STD)(x)[None]
 
 
+def have_models(model_name, variant, seeds=None):
+    # the biggest model files are not in this folder (see README.md)
+    return all((TRAINED_MODELS / f"{model_name}_{variant}_s{s}.pt").exists() for s in seeds or SEEDS)
+
+
 def load_models(model_name, variant, seeds=None):
     # the 3 trained networks (one per seed) of one input type
     models = []
     for seed in seeds or SEEDS:
         file = TRAINED_MODELS / f"{model_name}_{variant}_s{seed}.pt"
         if not file.exists():
-            raise FileNotFoundError(f"{file} is missing. Copy the checkpoints folder.")
+            raise SystemExit(f"{file} is missing. See README.md, or use: --model smallcnn")
         model = make_model(model_name, pretrained=False)
         model.load_state_dict(torch.load(file, weights_only=True))
         models.append(model.eval())

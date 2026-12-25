@@ -21,14 +21,13 @@ CENG471_Ovarian_Project/
 │   ├── features/                #   Phase 4: geometric descriptors
 │   └── models/                  #   Phase 5: CNN, training loop, evaluation (+ tv_compat fallback)
 ├── scripts/                     # runnable entry points, one per experiment step + demo.py, demo_gui.py
-├── simple_version/              # the same methods in 3 plain files (for reading and the presentation)
+├── demo/                        # a shorter version of the same methods (only for the presentation and reading)
 ├── data/
 │   ├── raw/borna/               # Borna et al. images (Normal / PCO / Dominant_Follicle)
 │   └── splits/                  # train.csv / val.csv / test.csv (paths, labels, groups)
 ├── outputs/
 │   ├── phase<N>/...             # report-ready figures (300 dpi) + CSV/JSON tables per phase
 │   └── cache/                   # recomputable intermediates (git-ignored)
-├── docs/                        # phase notes: theory, parameter justification, defense Q&A
 └── LICENSE                      # MIT licence
 ```
 
@@ -39,7 +38,7 @@ CENG471_Ovarian_Project/
 | Normal, PCOS, Dominant Follicle | Borna et al. (2025), CC BY 4.0, [GitHub](https://github.com/HananSaadat/ovarian_ultrasound_dataset) | `data/raw/borna/` (extract the `.rar` there) |
 | Simple Cyst, Complex Cyst | Kaggle Ovarian Ultrasound Image Dataset, [link](https://www.kaggle.com/datasets/ucimachinelearning/ovarian-ultrasound-image-dataset) | `~/Desktop/Ovarian-Ultrasound-Image-Dataset/Ovarian_US` |
 
-`docs/phase1_dataset.md` explains why: Kaggle "Normal" is one scan and "PCOS" is three,
+Reason: Kaggle "Normal" is one scan and "PCOS" is three,
 multiplied by augmentation.
 
 ## Setup (Windows, PowerShell)
@@ -74,7 +73,7 @@ The ORB matching takes about 3 minutes per class on first run; results are cache
 
 Frozen pipeline: `src/ovarian/preprocessing/pipeline.py` with parameters from
 `configs/config.yaml → preprocess` (grey → overlay inpainting → letterbox 256 → CLAHE 2.0/8×8
-→ Lee 7×7). See `docs/phase2_preprocessing.md`.
+→ Lee 7×7).
 
 ## Phase 3: segmentation (Otsu, morphology, watershed)
 
@@ -85,7 +84,7 @@ Frozen pipeline: `src/ovarian/preprocessing/pipeline.py` with parameters from
 
 Pipeline: `src/ovarian/segmentation/pipeline.py`, parameters in `configs/config.yaml →
 segmentation` (3-class Otsu → opening r=3 → hole filling → log-distance watershed α=0.1 →
-border/area object filters). See `docs/phase3_segmentation.md`.
+border/area object filters).
 
 ## Phase 4: geometric features
 
@@ -96,7 +95,7 @@ border/area object filters). See `docs/phase3_segmentation.md`.
 ```
 
 Features: `src/ovarian/features/geometry.py` (Crofton perimeter, circularity, solidity,
-aspect, echo ratio, counts). See `docs/phase4_features.md`.
+aspect, echo ratio, counts).
 
 ## Phase 5: CNN classification, Experiment A (raw) vs B (preprocessed)
 
@@ -110,7 +109,7 @@ aspect, echo ratio, counts). See `docs/phase4_features.md`.
 Models: ImageNet-pretrained ResNet-18 (torchvision, fine-tuned) and an own 4-block SmallCNN
 trained from scratch (`src/ovarian/models/`). Input variants and hyper-parameters:
 `configs/config.yaml` → `phase5`. Seeds 42, 43, 44. Checkpoints are written to
-`outputs/checkpoints/` (git-ignored). See `docs/phase5_cnn.md`.
+`outputs/checkpoints/` (git-ignored).
 
 ## Phase 6: robustness test and live demo
 
@@ -123,8 +122,7 @@ trained from scratch (`src/ovarian/models/`). Input variants and hyper-parameter
 .venv\Scripts\python scripts\demo_gui.py           # LIVE DEMO, window version (same pipeline, same numbers)
 ```
 
-The demo opens a figure window. Add `--no-show` to only save it to `outputs/demo/`. See
-`docs/phase6_demo_and_defense.md` for the demo run-sheet, talk timing and question bank.
+The demo opens a figure window. Add `--no-show` to only save it to `outputs/demo/`.
 
 ### Demo with a graphical interface (`scripts/demo_gui.py`)
 
@@ -142,7 +140,10 @@ A Tkinter + Matplotlib window around the same project code (`src/ovarian`):
 It reproduces the terminal demo exactly (test scan 30, severe low contrast: A_raw Normal 0.37,
 B_pre PCOS 0.58).
 
-## Simple version of the code (`simple_version/`)
+## The folder `demo/`
+
+The folder `demo` has a shorter version of the same methods. It is only for the presentation and for
+easier reading. The results in the report come from the folders `src` and `scripts`.
 
 The same methods written as plainly as possible in three files, for reading and for the class
 presentation: `ovarian_project.py` (every method, PART 0–6), `experiments.py` (one function per
@@ -152,11 +153,11 @@ CLAHE vs OpenCV, phantoms and CNN probabilities). Its outputs go to `outputs/sim
 (git-ignored).
 
 ```powershell
-.venv\Scripts\python simple_version\demo.py list
-.venv\Scripts\python simple_version\demo.py segment --test 32
-.venv\Scripts\python simple_version\demo.py robust --test 30 --damage low_contrast --level severe
-.venv\Scripts\python simple_version\demo.py scores
-.venv\Scripts\python simple_version\experiments.py phase2_phantom
+.venv\Scripts\python demo\demo.py list
+.venv\Scripts\python demo\demo.py segment --test 32
+.venv\Scripts\python demo\demo.py robust --test 30 --damage low_contrast --level severe
+.venv\Scripts\python demo\demo.py scores
+.venv\Scripts\python demo\experiments.py phase2_phantom
 ```
 
 ## Windows Smart App Control and PyTorch
@@ -173,15 +174,15 @@ With Smart App Control switched on, Windows 11 may block PyTorch's CUDA library
   3e-7). Training with ImageNet weights and augmentation still needs real torchvision.
 
 ## Version control: what is and is not in the repository
-- **Tracked:** all code (`src/`, `scripts/`, `simple_version/`), the config, the split files (`data/splits/`),
-  the phase write-ups (`docs/`), and the result figures and CSVs (`outputs/phase*/`).
+- **Tracked:** all code (`src/`, `scripts/`, `demo/`), the config, the split files (`data/splits/`),
+  and the result figures and CSVs (`outputs/phase*/`).
 - **Not in this repository:** the written report and the presentation slides. They are submitted to the university
   directly.
 - **Not tracked** (see `.gitignore`):
   - the dataset images (`data/raw/`, the Kaggle folder), because they are third-party; download them from the links above;
   - the trained weights (`outputs/checkpoints/`, `*.pt`, about 0.8 GB), which `scripts/phase5_train.py` regenerates;
   - the preprocessing cache (`outputs/cache/`), which `scripts/phase5_cache.py` regenerates.
-  - the outputs of the simple version (`outputs/simple_version/`), which its scripts regenerate.
+  - the outputs of the folder `demo` (`outputs/simple_version/`), which its scripts regenerate.
 - The submitted version is identified by its git tag (for example `v1.0-submission`) and commit hash.
 
 ## License

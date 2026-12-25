@@ -1,8 +1,9 @@
 r"""
-OVARIAN ULTRASOUND PROJECT - all my experiments in one file
+OVARIAN ULTRASOUND PROJECT
+DAFINA PECI 22118080094
 
 Run one experiment like this (from the project folder):
-    .venv\Scripts\python simple_version\experiments.py phase2_phantom
+    .venv\Scripts\python demo\experiments.py phase2_phantom
 
 The list of experiments (in the order i did them):
     phase1_explore      look at the data (sizes, colours, brightness)
@@ -21,7 +22,7 @@ The list of experiments (in the order i did them):
     phase5_gradcam      where do the networks look?
     phase6_robustness   damaged images: is B more robust than A?
 
-Everything is saved in outputs/simple_version/ so the real results of the report stay as they are.
+Everything is saved in outputs/simple_version/ so the real results of the report (outputs/phase1 to phase6) stay as they are.
 """
 import sys
 import time
@@ -104,7 +105,9 @@ def phase1_audit():
     out = OUTPUT / "phase1" / "kaggle_audit"
     out.mkdir(parents=True, exist_ok=True)
     inv = pd.read_csv(first_existing(out / "inventory.csv",
-                                     PROJECT / "outputs" / "phase1" / "kaggle_audit" / "inventory.csv"))
+                                     RESULTS / "phase1" / "kaggle_audit" / "inventory.csv"))
+    if not (KAGGLE_FOLDER / "healthy").exists():
+        raise SystemExit("This step needs the full Kaggle dataset (link in README.md).")
     unique, D, orb, conflicts = find_groups(inv, KAGGLE_AUDIT_CLASSES, "kaggle")
     rows = []
     sweep = []
@@ -128,7 +131,7 @@ def phase1_split():
     out = OUTPUT / "phase1" / "project"
     out.mkdir(parents=True, exist_ok=True)
     inv = pd.read_csv(first_existing(out / "inventory.csv",
-                                     PROJECT / "outputs" / "phase1" / "project" / "inventory.csv"))
+                                     RESULTS / "phase1" / "project" / "inventory.csv"))
     unique, D, orb, conflicts = find_groups(inv, CLASSES, "project")
     print(f"{len(inv)} files -> {len(unique)} different images -> {unique['group'].nunique()} groups")
 
@@ -689,7 +692,7 @@ def feature_models():
 
 def phase4_analysis():
     df = pd.read_csv(first_existing(OUTPUT / "phase4" / "features_images.csv",
-                                    PROJECT / "outputs" / "phase4" / "features_images.csv"))
+                                    RESULTS / "phase4" / "features_images.csv"))
     train_all = df[df["split"] == "train"]
     train = train_all[train_all["group_rep"]]           # one image per scan for statistics
     val = df[(df["split"] == "val") & df["group_rep"]]
@@ -859,7 +862,7 @@ def phase5_evaluate(folder=TRAINED_RUNS):
 
     # baselines from phase 4 on the same test scans
     feats = pd.read_csv(first_existing(OUTPUT / "phase4" / "features_images.csv",
-                                       PROJECT / "outputs" / "phase4" / "features_images.csv"))
+                                       RESULTS / "phase4" / "features_images.csv"))
     tr = feats[feats["split"] == "train"]
     te = feats[(feats["split"] == "test") & feats["group_rep"]].sort_values("rel_path")
     for name, columns in (("anatomy features", ANATOMY), ("nuisance only", NUISANCE)):
@@ -890,6 +893,9 @@ def phase5_gradcam():
     rows = []
     for model_name, s in MODEL_SETTINGS.items():
         for v in s["variants"]:
+            if not have_models(model_name, v, seeds=[42]):
+                print("skipped, no model file:", model_name, v)
+                continue
             model = load_models(model_name, v, seeds=[42])[0]
             cam_maker = GradCAM(model, gradcam_layer(model, model_name))
             data = UltrasoundImages(test, v, train=False)
@@ -927,7 +933,10 @@ def phase6_robustness():
     models = {}
     for model_name in MODEL_SETTINGS:
         for v in ["A_raw", "B_pre", "B_seg"]:
-            models[(model_name, v)] = load_models(model_name, v)
+            if have_models(model_name, v):
+                models[(model_name, v)] = load_models(model_name, v)
+            else:
+                print("skipped, no model file:", model_name, v)
 
     rows = []
     predictions = {}
@@ -953,6 +962,8 @@ def phase6_robustness():
 
     rows = []
     for model_name in MODEL_SETTINGS:
+        if (model_name, "A_raw") not in models or (model_name, "B_pre") not in models:
+            continue
         for kind, level, _ in damage_list():
             a = predictions[(model_name, "A_raw", kind, level)]
             b = predictions[(model_name, "B_pre", kind, level)]

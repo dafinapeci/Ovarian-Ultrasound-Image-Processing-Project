@@ -9,7 +9,7 @@
       -> labels (one integer id per follicle / cyst)  + Canny edge map for display
 The object filters come AFTER the watershed: on real images a cyst is often connected to
 dark tissue that reaches the sector border; filtering whole blobs threw the cyst away too
-(found on training images, docs/phase3_segmentation.md).
+(found on training images).
 Parameters: configs/config.yaml -> segmentation (chosen in scripts/phase3_phantom_study.py).
 """
 from __future__ import annotations
